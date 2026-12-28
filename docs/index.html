@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passline — Offline Travel Voucher Timeline &amp; Barcode Wallet</title>
+  <meta name="description" content="Passline is a lightweight, offline-first iOS travel voucher timeline and high-contrast barcode wallet for tickets, train passes, hotel PINs, and .pkpass files.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="lang.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="pl-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0C1A3B"/>
+              <stop offset="52%" stop-color="#1B46A8"/>
+              <stop offset="100%" stop-color="#2E75F2"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="url(#pl-bg)"/>
+          <rect x="15" y="12" width="34" height="8" rx="4" fill="#F59E0B"/>
+          <rect x="12" y="16" width="40" height="8" rx="4" fill="#10B981"/>
+          <rect x="9" y="20" width="46" height="32" rx="7" fill="#F8FAFC"/>
+          <circle cx="18.5" cy="29" r="3.5" fill="#2E75F2"/>
+          <rect x="17.2" y="31" width="2.6" height="6.5" rx="1.3" fill="#0EA5E9"/>
+          <rect x="25" y="26.5" width="22" height="3.6" rx="1.8" fill="#1E293B"/>
+          <rect x="25" y="33" width="14" height="2.8" rx="1.4" fill="#94A3B8"/>
+          <rect x="16" y="42" width="2.4" height="6.5" rx="1" fill="#2E75F2"/>
+          <rect x="21" y="42" width="3.2" height="6.5" rx="1" fill="#334155"/>
+          <rect x="26.5" y="42" width="2.2" height="6.5" rx="1" fill="#334155"/>
+          <rect x="31" y="42" width="2.4" height="6.5" rx="1" fill="#2E75F2"/>
+          <rect x="36" y="42" width="3" height="6.5" rx="1" fill="#334155"/>
+          <rect x="41.5" y="42" width="2.2" height="6.5" rx="1" fill="#334155"/>
+          <rect x="46" y="42" width="2.2" height="6.5" rx="1" fill="#334155"/>
+        </svg>
+        <span>Passline</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="active" href="index.html">
+          <span class="lang-en">Overview</span>
+          <span class="lang-zh">首页</span>
+        </a>
+        <a href="support.html">
+          <span class="lang-en">Support &amp; FAQ</span>
+          <span class="lang-zh">帮助与支持</span>
+        </a>
+        <a href="privacy.html">
+          <span class="lang-en">Privacy Policy</span>
+          <span class="lang-zh">隐私政策</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="lang-en">Offline-First &middot; Zero Account Required &middot; iOS</span>
+        <span class="lang-zh">100% 离线优先 &middot; 无需注册登录 &middot; 原生 iOS</span>
+      </div>
+
+      <h1 class="lang-en">Every travel ticket in one calm timeline, ready at the gate in a second.</h1>
+      <h1 class="lang-zh">旅行票据，按时排顺，检票口一秒亮码。</h1>
+
+      <p class="lead lang-en">
+        Drop in PDFs, screenshots, Apple Wallet (.pkpass) files, or hotel confirmation emails. Passline keeps all originals offline, orders everything by printed destination time, and flashes high-contrast barcodes with automatic screen brightness.
+      </p>
+      <p class="lead lang-zh">
+        零负担收纳散落在相册截图、PDF、邮件与 Apple Wallet（.pkpass）中的门票、温泉券、车票与酒店确认单。按票面当地时间自动串联时间轴，出国无网也能一秒高对比度亮码。
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="support.html">
+          <span class="lang-en">Getting Started &amp; Support</span>
+          <span class="lang-zh">使用指南与常见问题</span>
+        </a>
+        <a class="btn btn-secondary" href="privacy.html">
+          <span class="lang-en">Read Privacy Policy</span>
+          <span class="lang-zh">查看隐私政策</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Core features">
+      <article class="card">
+        <div class="card-icon icon-blue" aria-hidden="true">&#128197;</div>
+        <h3 class="lang-en">Wall-Clock Destination Timeline</h3>
+        <h3 class="lang-zh">票面时间轴与目的地时区</h3>
+        <p class="lang-en">Tickets always display their exact printed local time without timezone drift. Multi-day hotel stays pin cleanly across every night with 1-tap door PIN copy.</p>
+        <p class="lang-zh">永远原样展示票面印着的当地时间，跨时区不偏移；多晚酒店自动置顶挂靠到每日顶部，门禁密码与确认号一键复制。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon icon-emerald" aria-hidden="true">&#9638;</div>
+        <h3 class="lang-en">1-Second Gate Scan Mode</h3>
+        <h3 class="lang-zh">检票口全屏高亮亮码</h3>
+        <p class="lang-en">Automatically boosts screen brightness, keeps the screen awake, renders a pure-white barcode surface even in Dark Mode, and lets you swipe across multi-person QR codes.</p>
+        <p class="lang-zh">打开亮码自动拉满亮度并防息屏，深色模式下仍保持纯白高对比度扫码区；支持多人多码左右连扫与单码核销标记。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon icon-amber" aria-hidden="true">&#128196;</div>
+        <h3 class="lang-en">Universal Import &amp; Share Sheet</h3>
+        <h3 class="lang-zh">全格式导入与系统共享菜单</h3>
+        <p class="lang-en">Import from Photos, Files, clipboard text, camera barcode scan, or the iOS Share Sheet directly from Mail and Safari—while preserving original PDFs and .pkpass files offline.</p>
+        <p class="lang-zh">支持相册、PDF、.pkpass、确认邮件文字、相机扫码及系统「存入 Passline」共享菜单，同时离线保留原件随时放大查阅。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon icon-indigo" aria-hidden="true">&#10024;</div>
+        <h3 class="lang-en">On-Device AI + Optional BYOK</h3>
+        <h3 class="lang-zh">免费端侧智能 + 可选自带云端 AI</h3>
+        <p class="lang-en">Uses offline Vision barcode/OCR extraction and Apple on-device Foundation Models by default. Power users can optionally plug in their own OpenAI or Gemini API key stored locally in Keychain.</p>
+        <p class="lang-zh">默认优先使用离线 Vision 抠码/OCR 与免费 Apple 端侧模型；也可按需在设置中配置自带 OpenAI / Gemini API Key（仅存本机钥匙串）。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon icon-sky" aria-hidden="true">&#9889;</div>
+        <h3 class="lang-en">Widgets &amp; Dynamic Island</h3>
+        <h3 class="lang-zh">桌面小组件与灵动岛实时活动</h3>
+        <p class="lang-en">See your next upcoming voucher on your Home Screen, Lock Screen, or Dynamic Island and tap straight into fullscreen barcode presentation.</p>
+        <p class="lang-zh">桌面与锁屏小组件自动展示下一张即将使用的凭证，支持一键固定到灵动岛与锁屏，点按直达亮码页。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon icon-rose" aria-hidden="true">&#128274;</div>
+        <h3 class="lang-en">Private iCloud Sync &amp; .travelpack</h3>
+        <h3 class="lang-zh">私有 iCloud 同步与同行人分享</h3>
+        <p class="lang-en">Zero servers and zero tracking. Sync privately across your own Apple devices via iCloud, and share full trips offline with companions via .travelpack archives.</p>
+        <p class="lang-zh">无自有服务器、无追踪广告。个人设备走 Apple iCloud 私有库自动同步，整趟旅程可一键打包为 .travelpack 离线分享给同行人。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Passline (merc)</div>
+      <div class="footer-links">
+        <a href="privacy.html">
+          <span class="lang-en">Privacy Policy</span>
+          <span class="lang-zh">隐私政策</span>
+        </a>
+        <a href="support.html">
+          <span class="lang-en">Support</span>
+          <span class="lang-zh">帮助与支持</span>
+        </a>
+        <a href="mailto:mercccccc02@gmail.com">mercccccc02@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

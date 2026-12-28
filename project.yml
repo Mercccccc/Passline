@@ -1,0 +1,134 @@
+name: Passline
+options:
+  bundleIdPrefix: cn.mercwhl
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "27.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+  developmentLanguage: en
+  settingPresets: project
+
+packages:
+  PasslineCore:
+    path: Packages/PasslineCore
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: 6U2H3Z6XV4
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_STRICT_CONCURRENCY: complete
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  Passline:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Passline
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cn.mercwhl.Passline
+        INFOPLIST_FILE: Passline/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Passline/Passline.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+    dependencies:
+      - package: PasslineCore
+        product: PasslineCore
+      - target: PasslineShareExtension
+        embed: true
+      - target: PasslineWidgets
+        embed: true
+
+  PasslineShareExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: PasslineShareExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cn.mercwhl.Passline.ShareExtension
+        INFOPLIST_FILE: PasslineShareExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: PasslineShareExtension/PasslineShareExtension.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+    dependencies:
+      - package: PasslineCore
+        product: PasslineCore
+
+  PasslineWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: PasslineWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cn.mercwhl.Passline.Widgets
+        INFOPLIST_FILE: PasslineWidgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: PasslineWidgets/PasslineWidgets.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+    dependencies:
+      - package: PasslineCore
+        product: PasslineCore
+
+  PasslineTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: PasslineTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cn.mercwhl.PasslineTests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Passline.app/Passline"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@loader_path/Frameworks"
+    dependencies:
+      - target: Passline
+      - package: PasslineCore
+        product: PasslineCore
+
+schemes:
+  Passline:
+    build:
+      targets:
+        Passline: all
+        PasslineShareExtension: all
+        PasslineWidgets: all
+        PasslineTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - PasslineTests

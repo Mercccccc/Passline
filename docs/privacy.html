@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Passline</title>
+  <meta name="description" content="Passline Privacy Policy: offline-first local storage, private iCloud sync, optional user-configured BYOK AI, and zero tracking.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="lang.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="pl-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0C1A3B"/>
+              <stop offset="52%" stop-color="#1B46A8"/>
+              <stop offset="100%" stop-color="#2E75F2"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="url(#pl-bg)"/>
+          <rect x="15" y="12" width="34" height="8" rx="4" fill="#F59E0B"/>
+          <rect x="12" y="16" width="40" height="8" rx="4" fill="#10B981"/>
+          <rect x="9" y="20" width="46" height="32" rx="7" fill="#F8FAFC"/>
+          <circle cx="18.5" cy="29" r="3.5" fill="#2E75F2"/>
+          <rect x="17.2" y="31" width="2.6" height="6.5" rx="1.3" fill="#0EA5E9"/>
+          <rect x="25" y="26.5" width="22" height="3.6" rx="1.8" fill="#1E293B"/>
+          <rect x="25" y="33" width="14" height="2.8" rx="1.4" fill="#94A3B8"/>
+          <rect x="16" y="42" width="2.4" height="6.5" rx="1" fill="#2E75F2"/>
+          <rect x="21" y="42" width="3.2" height="6.5" rx="1" fill="#334155"/>
+          <rect x="26.5" y="42" width="2.2" height="6.5" rx="1" fill="#334155"/>
+          <rect x="31" y="42" width="2.4" height="6.5" rx="1" fill="#2E75F2"/>
+          <rect x="36" y="42" width="3" height="6.5" rx="1" fill="#334155"/>
+          <rect x="41.5" y="42" width="2.2" height="6.5" rx="1" fill="#334155"/>
+          <rect x="46" y="42" width="2.2" height="6.5" rx="1" fill="#334155"/>
+        </svg>
+        <span>Passline</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">
+          <span class="lang-en">Overview</span>
+          <span class="lang-zh">首页</span>
+        </a>
+        <a href="support.html">
+          <span class="lang-en">Support &amp; FAQ</span>
+          <span class="lang-zh">帮助与支持</span>
+        </a>
+        <a class="active" href="privacy.html">
+          <span class="lang-en">Privacy Policy</span>
+          <span class="lang-zh">隐私政策</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-header">
+      <h1 class="lang-en">Privacy Policy</h1>
+      <h1 class="lang-zh">隐私政策</h1>
+      <p class="doc-meta">
+        <span class="lang-en">Effective Date: April 2026 &middot; App: Passline for iOS</span>
+        <span class="lang-zh">生效日期：2026 年 4 月 &middot; 适用应用：Passline (iOS)</span>
+      </p>
+    </div>
+
+    <!-- ENGLISH VERSION -->
+    <article class="doc-body lang-en">
+      <div class="callout">
+        <strong>In short:</strong> Passline is built to be offline-first and privacy-first. We do not operate any backend servers, we do not require user accounts, and we do not collect, sell, or track your personal data. Your travel vouchers stay on your device and, if you are signed into iCloud, in your own private Apple iCloud container.
+      </div>
+
+      <h2>1. Summary of Data Handling</h2>
+      <table class="summary-table">
+        <tr>
+          <th>Developer Servers</th>
+          <td>None. Passline does not transmit your vouchers, itineraries, or personal data to the developer.</td>
+        </tr>
+        <tr>
+          <th>Accounts &amp; Analytics</th>
+          <td>No login, no third-party analytics SDKs, no advertising SDKs, and no cross-app tracking (IDFA).</td>
+        </tr>
+        <tr>
+          <th>Local &amp; iCloud Storage</th>
+          <td>Trips, vouchers, barcodes, PDFs, screenshots, confirmation codes, and notes are stored locally on-device and optionally synced via your private Apple iCloud (CloudKit) database.</td>
+        </tr>
+        <tr>
+          <th>Optional Cloud AI (BYOK)</th>
+          <td>Disabled by default. Only if you explicitly enter your own OpenAI-compatible or Google Gemini API key and consent, Passline sends compressed voucher images and/or OCR text directly from your device to your chosen AI provider.</td>
+        </tr>
+      </table>
+
+      <h2>2. Data Stored Locally on Your Device</h2>
+      <p>
+        When you import tickets, PDFs, screenshots, <code>.pkpass</code> files, confirmation emails, or create trips in Passline, all structured details (titles, dates, times, confirmation numbers, door PINs, locations, notes) and original attachments are saved locally in an on-device SwiftData database shared securely via an Apple App Group with the Passline Share Extension and Passline Widgets.
+      </p>
+      <p>
+        On-device document extraction—including Apple Vision barcode detection, Vision text recognition (OCR), PDFKit page rendering, <code>.pkpass</code> parsing, and Apple on-device Foundation Models—runs entirely on your iPhone without sending data over the network.
+      </p>
+
+      <h2>3. Private Apple iCloud (CloudKit) Sync</h2>
+      <p>
+        If you are signed into iCloud on your device, Passline uses Apple&rsquo;s CloudKit Private Database (<code>iCloud.cn.mercwhl.Passline</code>) to keep your trips and vouchers synchronized across your own Apple devices. This data is stored under your personal Apple Account in your private iCloud container. The developer has zero access to your private iCloud database. iCloud storage and sync are governed by <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Apple&rsquo;s Privacy Policy</a>.
+      </p>
+      <p>
+        If you are signed out of iCloud or disable iCloud for Passline in iOS Settings, Passline automatically operates in local-only offline mode.
+      </p>
+
+      <h2>4. Optional Third-Party Cloud AI (Bring Your Own Key)</h2>
+      <p>
+        Passline works 100% offline and on-device without configuring any cloud AI service. As an optional power-user feature, you may choose to enter your own API key for an OpenAI-compatible endpoint or Google Gemini in <strong>Settings &rarr; Optional Cloud AI</strong>.
+      </p>
+      <ul>
+        <li><strong>Explicit User Action &amp; Consent:</strong> No voucher data is ever sent to any third-party AI service unless you explicitly configure your own API key, grant consent in Settings, and select a cloud parsing mode or tap &ldquo;Re-parse with Cloud AI&rdquo;.</li>
+        <li><strong>What Data Is Sent:</strong> Depending on your settings, Passline sends extracted OCR/PDF text, filename/URL metadata, and up to two compressed JPEG preview images of your voucher. Because travel vouchers can include personal information (such as guest names, booking references, addresses, or door PINs), Passline also provides a <strong>Privacy Mode (&ldquo;Send local OCR text only&rdquo;)</strong> toggle so raw images are never uploaded.</li>
+        <li><strong>Direct Device-to-Provider Requests:</strong> Requests are sent directly over HTTPS from your device to the provider URL you configure (by default OpenAI or Google Gemini, or a custom Base URL you specify). Passline runs no relay or proxy server and never logs your prompts, responses, or API keys.</li>
+        <li><strong>Keychain Security:</strong> Your API keys are stored strictly in your device&rsquo;s encrypted iOS Keychain and can be removed at any time by clearing the field and saving.</li>
+        <li><strong>Third-Party Terms:</strong> Data sent under your own API key is processed directly by your chosen provider under their privacy policy (for example, <a href="https://openai.com/policies/privacy-policy" rel="noopener noreferrer">OpenAI Privacy Policy</a> or <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>).</li>
+      </ul>
+
+      <h2>5. Device Permissions &amp; System Features</h2>
+      <ul>
+        <li><strong>Camera:</strong> Requested only when you open the live barcode scanner (powered by Apple VisionKit) to scan a printed or on-screen ticket QR/barcode. Camera video is processed solely in real time on-device and is never recorded or transmitted.</li>
+        <li><strong>Photos &amp; Files:</strong> Passline uses Apple&rsquo;s privacy-preserving system pickers (<code>PhotosPicker</code>, Document Picker, and iOS Share Sheet). Passline only receives the specific images, PDFs, or files you explicitly select.</li>
+        <li><strong>Clipboard:</strong> Passline only reads the clipboard when you explicitly tap the system Paste button inside the text import sheet, and writes to the clipboard only when you tap Copy on a confirmation code, PIN, or address.</li>
+        <li><strong>Maps &amp; External Links:</strong> Tapping navigation buttons opens Apple Maps or Google Maps with the voucher&rsquo;s venue name or address. Tapping a saved booking URL opens Safari. Passline does not request your GPS location.</li>
+        <li><strong>Companion Sharing (<code>.travelpack</code>):</strong> Exporting a trip or voucher creates a local archive file shared exclusively through the standard iOS Share Sheet (e.g., AirDrop or Messages) when you choose to share it.</li>
+      </ul>
+
+      <h2>6. Data Retention &amp; Deletion</h2>
+      <p>
+        Because your data is stored locally and in your own private iCloud container, you have complete control over retention and deletion. You may delete individual vouchers, trips, or saved API keys at any time inside the app, uninstall Passline to remove all local app data, or manage your iCloud storage in iOS Settings &rarr; Apple Account &rarr; iCloud.
+      </p>
+
+      <h2>7. Children&rsquo;s Privacy</h2>
+      <p>
+        Passline is rated 4+ and does not knowingly collect personal information from children or any other users.
+      </p>
+
+      <h2>8. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy if Passline&rsquo;s features change. Any updates will be published on this page with a revised effective date.
+      </p>
+
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have questions or requests regarding this Privacy Policy, please contact the developer at <a href="mailto:mercccccc02@gmail.com">mercccccc02@gmail.com</a>.
+      </p>
+    </article>
+
+    <!-- SIMPLIFIED CHINESE VERSION -->
+    <article class="doc-body lang-zh">
+      <div class="callout">
+        <strong>隐私摘要：</strong>Passline 是一款 100% 离线优先、隐私优先的旅行票据工具。我们不运营任何自有后端服务器，不需要注册或登录账号，也不收集、出售或追踪你的任何个人数据。你的票据数据仅保存在你的本机设备中，并在你登录 Apple iCloud 时通过你个人的 iCloud 私有数据库同步。
+      </div>
+
+      <h2>1. 数据处理一览</h2>
+      <table class="summary-table">
+        <tr>
+          <th>开发者服务器</th>
+          <td>无。Passline 不会将你的行程、票据或个人信息上传至开发者服务器。</td>
+        </tr>
+        <tr>
+          <th>账号与追踪</th>
+          <td>无需登录，不集成任何第三方统计分析 SDK 或广告 SDK，不进行跨 App 追踪（无 IDFA）。</td>
+        </tr>
+        <tr>
+          <th>本地与 iCloud 存储</th>
+          <td>旅程、票据、条码、PDF、截图、确认号、门禁密码与备注保存在本机，并在登录 iCloud 时自动通过你的 Apple iCloud 私有库（CloudKit）同步。</td>
+        </tr>
+        <tr>
+          <th>可选自带云端 AI（BYOK）</th>
+          <td>默认关闭。仅当你主动填写自己的 OpenAI 兼容或 Google Gemini API Key 并明确同意后，Passline 才会将票据压缩预览图和/或 OCR 文本从设备直连发往你指定的 AI 服务商。</td>
+        </tr>
+      </table>
+
+      <h2>2. 存储在你本机设备上的数据</h2>
+      <p>
+        当你在 Passline 中导入门票、PDF、截图、<code>.pkpass</code> 文件、酒店确认邮件或新建旅程时，所有结构化信息（标题、票面时间、确认号、门禁密码、地点与备注）及原始附件均保存在本机 SwiftData 数据库中，并通过 Apple App Group 安全共享给 Passline 系统共享扩展与桌面/锁屏小组件。
+      </p>
+      <p>
+        本地解析流程——包括 Apple Vision 条码检测、Vision 多语种文字识别（OCR）、PDFKit 渲染、<code>.pkpass</code> 原生解析以及 Apple 端侧 Foundation Models——均在你的 iPhone 本地完成，无需联网。
+      </p>
+
+      <h2>3. Apple iCloud（CloudKit）私有同步</h2>
+      <p>
+        当你的设备登录了 Apple iCloud 时，Passline 会使用 Apple CloudKit 私有数据库（<code>iCloud.cn.mercwhl.Passline</code>）在你的个人 Apple 设备间自动同步票据与旅程。该数据完全归属于你的个人 Apple 账户私有容器，开发者无法查看或访问。相关服务受 <a href="https://www.apple.com/legal/privacy/szh/" rel="noopener noreferrer">Apple 隐私政策</a>约束。
+      </p>
+      <p>
+        如果你未登录 iCloud 或在 iOS 系统设置中关闭了 Passline 的 iCloud 权限，应用将自动以纯本地离线模式正常运行。
+      </p>
+
+      <h2>4. 可选第三方云端 AI（自带 API Key / BYOK）</h2>
+      <p>
+        Passline 无需配置任何云端 AI 即可 100% 离线及端侧使用。作为面向进阶用户的可选增强功能，你可以在<strong>设置 &rarr; 可选云端 AI</strong>中填入自己的 OpenAI 兼容或 Google Gemini API Key。
+      </p>
+      <ul>
+        <li><strong>明确授权后才发送：</strong>在你主动配置 API Key、确认隐私授权并启用云端解析或点击「云端重识别」之前，应用绝不会向任何第三方 AI 发送数据。</li>
+        <li><strong>发送的数据内容：</strong>根据你的设置，Passline 会发送本地提取的 OCR/PDF 文本、文件名/链接以及最多 2 张压缩后的票据 JPEG 预览图。由于旅行票据可能包含姓名、订单号、地址或门禁密码等个人信息，你可以在设置中开启<strong>「隐私模式：仅向云端发送本地 OCR 文本」</strong>，避免上传任何图片。</li>
+        <li><strong>设备直连、零中转：</strong>请求通过 HTTPS 从你的设备直连至你配置的模型服务地址（默认为 OpenAI 或 Google Gemini，或你自定义的 Base URL）。Passline 不设中转服务器，不记录任何请求内容或密钥。</li>
+        <li><strong>钥匙串安全保护：</strong>你的 API Key 仅保存在本机加密的 iOS 钥匙串（Keychain）中，随时可清空并保存以彻底删除。</li>
+        <li><strong>第三方服务政策：</strong>通过你个人 API Key 发送的数据直接由你选择的服务商依据其隐私政策处理（如 <a href="https://openai.com/policies/privacy-policy" rel="noopener noreferrer">OpenAI 隐私政策</a> 或 <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google 隐私政策</a>）。</li>
+      </ul>
+
+      <h2>5. 设备权限与系统能力说明</h2>
+      <ul>
+        <li><strong>相机权限：</strong>仅在你打开「相机扫一扫」（基于 Apple VisionKit）扫描纸质或屏幕二维码/条形码时请求。相机画面仅在端侧实时识别，不会录制、保存或上传。</li>
+        <li><strong>相册与文件：</strong>采用 Apple 系统级隐私选择器（<code>PhotosPicker</code>、系统文件选择器与系统共享菜单），Passline 仅接收你主动勾选的特定照片或文件。</li>
+        <li><strong>剪贴板：</strong>仅在你于文字导入页主动点击系统「粘贴」按钮时读取剪贴板；仅在你点击复制确认号、密码或地址时写入剪贴板。</li>
+        <li><strong>地图导航与外部链接：</strong>点击导航按钮将唤起 Apple 地图或 Google Maps 并传入票据地点/地址；点击保存的预约网页将在 Safari 中打开。Passline 不请求你的实时 GPS 定位权限。</li>
+        <li><strong>同行人分享（<code>.travelpack</code>）：</strong>导出旅程或票据仅在本地生成压缩分享包，由你通过系统分享菜单（如隔空投送 AirDrop）自行发给同行人。</li>
+      </ul>
+
+      <h2>6. 数据留存与删除</h2>
+      <p>
+        由于所有数据均保存在你的本机与个人 iCloud 私有库中，你对数据拥有完全控制权。你可以随时在应用内删除任意票据、旅程或已保存的 API Key，卸载应用即可清除全部本地数据，亦可在 iOS「设置 &rarr; Apple 账户 &rarr; iCloud」中管理或删除云端同步数据。
+      </p>
+
+      <h2>7. 儿童隐私</h2>
+      <p>
+        Passline 适用年龄为 4+，不会主动收集包括儿童在内的任何用户的个人信息。
+      </p>
+
+      <h2>8. 隐私政策更新</h2>
+      <p>
+        若 Passline 功能发生变更，我们可能会更新本隐私政策，并在本页面公布最新生效日期。
+      </p>
+
+      <h2>9. 联系我们</h2>
+      <p>
+        如对本隐私政策有任何疑问或建议，请通过电子邮件联系开发者：<a href="mailto:mercccccc02@gmail.com">mercccccc02@gmail.com</a>。
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Passline (merc)</div>
+      <div class="footer-links">
+        <a href="index.html">
+          <span class="lang-en">Overview</span>
+          <span class="lang-zh">首页</span>
+        </a>
+        <a href="support.html">
+          <span class="lang-en">Support</span>
+          <span class="lang-zh">帮助与支持</span>
+        </a>
+        <a href="mailto:mercccccc02@gmail.com">mercccccc02@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

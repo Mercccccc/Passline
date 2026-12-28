@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode & SwiftPM
+DerivedData/
+build/
+.build/
+.swiftpm/
+xcuserdata/
+*.xcuserdata
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcarchive
+
+# Signing & Secrets
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+.env
+.env.*
+private_keys/

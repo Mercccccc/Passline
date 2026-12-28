@@ -1,0 +1,927 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01AE9C023A513335D6A84FDF /* PasslineWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 075E2127C3BA71AA07314EEC /* PasslineWidgetsBundle.swift */; };
+		0DD65634E77D71A0F8880128 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 639A258BE406189245B95D07 /* PrivacyInfo.xcprivacy */; };
+		10ADC1C6C02554857698198E /* FullscreenCodeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 173A10B8BD43A696ADB75188 /* FullscreenCodeSheet.swift */; };
+		122F0421AC638A216C40B68A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 6F47CB6CDCADA7A626BE31F0 /* PrivacyInfo.xcprivacy */; };
+		14BE58646BECE3124BBC4C4E /* TripEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE739BA17F855F6DCBDCFD /* TripEditorSheet.swift */; };
+		15BFB1862F39A14D5BAEC26F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF3C38376B82B0BBF9B509A7 /* Theme.swift */; };
+		1750C81D7187492A92EB3876 /* TripTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD993A6ABC488EC098394DD5 /* TripTimelineView.swift */; };
+		19F345032214633AEED8ABCC /* WidgetSyncCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D9DFE021B00BE21DB2F77E8 /* WidgetSyncCoordinator.swift */; };
+		1BEB6F0CF1755029DE4D747C /* VoucherLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD232520670C4573F7CD2D65 /* VoucherLiveActivityWidget.swift */; };
+		24084071B0240F59EDB0393F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCE132F4BC5DEC647139C95C /* SettingsView.swift */; };
+		2C440A3FAD5EF7B322D1A564 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F46E34D3061B7860C0AF8540 /* Localizable.xcstrings */; };
+		35C9A6A818BD7720A93286DE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EB50554BE4CD9C95A5B49436 /* Assets.xcassets */; };
+		4540E292940830AC6EE2F741 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D4E8AD9D67123A1F994BAFF /* ContentView.swift */; };
+		572173B98AA40B70E2A01A1D /* PasslineWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C594B8CB837EBDEC0EAA267F /* PasslineWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5859EC606F2E3756B3C99C87 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DB5279D807B1B19FB3F72422 /* Localizable.xcstrings */; };
+		5C0ECB610188F5555FD9C586 /* PasslineCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7666E192CF4E79B3ADEE8D20 /* PasslineCore */; };
+		607C1964956C3C869B424831 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA14F16C7D8849D5E06689EC /* ShareViewController.swift */; };
+		63880797059A90BAE22E0956 /* PasslineCore in Frameworks */ = {isa = PBXBuildFile; productRef = CD9A5250A5A67E14099A3AB0 /* PasslineCore */; };
+		6B424D524CF99E50C20066FD /* PasslineShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 04ACBA94308EDB34361A254E /* PasslineShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7E2B09B20DBC530AD47527B2 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EEE8AB2303EBFCD8F84520C9 /* InfoPlist.xcstrings */; };
+		8EBA4CCFB94ED2DE842E19BE /* PasslineCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1CD77FC61446D0A4557DEFB2 /* PasslineCore */; };
+		966DBD607557ACD9967AB948 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9CE11E752F873F380171C7B5 /* InfoPlist.xcstrings */; };
+		97DE58663AB448B0F4070F08 /* PasslineBrandMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B516C77F9CAA459CA4FBB04 /* PasslineBrandMark.swift */; };
+		99CC0B782B10F5616E35EF00 /* VoucherConfirmSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8875A2AAD9F9CD7E880207CB /* VoucherConfirmSheet.swift */; };
+		A218650ACD409CA04BE0807A /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B584B150BF5EF26A9902CCD0 /* InfoPlist.xcstrings */; };
+		A9A72286B6288556AF9A1940 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 59C3AAE337C5A31781CC8FAA /* PrivacyInfo.xcprivacy */; };
+		AEFAD54C565E6DCE47624D6D /* PasslineApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E949D84F8B3A5927E9E60E9F /* PasslineApp.swift */; };
+		B73D0C193B3D3C08AD62E998 /* VoucherDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A229833343B288F4C6D88AA /* VoucherDetailView.swift */; };
+		B751ABF88CD5109B251AA7FD /* NextVoucherWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E448BAC6816C6594AD75F7 /* NextVoucherWidget.swift */; };
+		C40AA754B8F051F59582C53E /* InboxAndTripsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73F19136357477A9064E9964 /* InboxAndTripsView.swift */; };
+		C805123E32E527D22B96D825 /* PasslineCore in Frameworks */ = {isa = PBXBuildFile; productRef = E6FFCFBB84CE7F2F694B5935 /* PasslineCore */; };
+		DA6B0E67C0738F3F536F887F /* SampleDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17709319D5025507FA17488 /* SampleDataSeeder.swift */; };
+		EA92ECD8B6D102734A47CD72 /* PasslineCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60A4DAEEB52894BA24CA3AA5 /* PasslineCoreTests.swift */; };
+		F0F78451416F43761AC6F4A2 /* ImportFlowSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22E32EC17D3F84C097ACC91F /* ImportFlowSheet.swift */; };
+		FD4D5537198976E8D463A619 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A9AD02A29FC738C8DBD86A0F /* Localizable.xcstrings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		60CB259F7BA46B5F5BBFF1E9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EC7B12DE31864D1E47DF523C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A6382644D1ADEED950B021D3;
+			remoteInfo = Passline;
+		};
+		7AC3D365536C08F11E372904 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EC7B12DE31864D1E47DF523C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3A08866FD634C24DB419D91A;
+			remoteInfo = PasslineShareExtension;
+		};
+		ADCBD906964E10C70A97C7E3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EC7B12DE31864D1E47DF523C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 260F2013D8AB0D84C945D5FF;
+			remoteInfo = PasslineWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3DA8A5D17779B28A8445AFE1 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6B424D524CF99E50C20066FD /* PasslineShareExtension.appex in Embed Foundation Extensions */,
+				572173B98AA40B70E2A01A1D /* PasslineWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		04ACBA94308EDB34361A254E /* PasslineShareExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PasslineShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		075E2127C3BA71AA07314EEC /* PasslineWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasslineWidgetsBundle.swift; sourceTree = "<group>"; };
+		173A10B8BD43A696ADB75188 /* FullscreenCodeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullscreenCodeSheet.swift; sourceTree = "<group>"; };
+		22E32EC17D3F84C097ACC91F /* ImportFlowSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFlowSheet.swift; sourceTree = "<group>"; };
+		4434AAFF58E12D9D47B841D1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		45406D259C213456C8938DBA /* PasslineCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PasslineCore; path = Packages/PasslineCore; sourceTree = SOURCE_ROOT; };
+		50E448BAC6816C6594AD75F7 /* NextVoucherWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextVoucherWidget.swift; sourceTree = "<group>"; };
+		59C3AAE337C5A31781CC8FAA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		60A4DAEEB52894BA24CA3AA5 /* PasslineCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasslineCoreTests.swift; sourceTree = "<group>"; };
+		639A258BE406189245B95D07 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		6D9DFE021B00BE21DB2F77E8 /* WidgetSyncCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSyncCoordinator.swift; sourceTree = "<group>"; };
+		6F47CB6CDCADA7A626BE31F0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		73F19136357477A9064E9964 /* InboxAndTripsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxAndTripsView.swift; sourceTree = "<group>"; };
+		7D4E8AD9D67123A1F994BAFF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		803D4732FCD9C984C6761A21 /* PasslineShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PasslineShareExtension.entitlements; sourceTree = "<group>"; };
+		8875A2AAD9F9CD7E880207CB /* VoucherConfirmSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoucherConfirmSheet.swift; sourceTree = "<group>"; };
+		8A229833343B288F4C6D88AA /* VoucherDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoucherDetailView.swift; sourceTree = "<group>"; };
+		8B516C77F9CAA459CA4FBB04 /* PasslineBrandMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasslineBrandMark.swift; sourceTree = "<group>"; };
+		8DA815826421628731B119B7 /* Passline.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Passline.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9CE11E752F873F380171C7B5 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		A9AD02A29FC738C8DBD86A0F /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		AD232520670C4573F7CD2D65 /* VoucherLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoucherLiveActivityWidget.swift; sourceTree = "<group>"; };
+		B584B150BF5EF26A9902CCD0 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		BCE132F4BC5DEC647139C95C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BF22FD5D1F65FA91AE02246A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C0DE739BA17F855F6DCBDCFD /* TripEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripEditorSheet.swift; sourceTree = "<group>"; };
+		C594B8CB837EBDEC0EAA267F /* PasslineWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PasslineWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C9AACF280212CFA160E633F1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CF3C38376B82B0BBF9B509A7 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		DB5279D807B1B19FB3F72422 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		E949D84F8B3A5927E9E60E9F /* PasslineApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasslineApp.swift; sourceTree = "<group>"; };
+		EA14F16C7D8849D5E06689EC /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		EB50554BE4CD9C95A5B49436 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EEE8AB2303EBFCD8F84520C9 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		F17709319D5025507FA17488 /* SampleDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataSeeder.swift; sourceTree = "<group>"; };
+		F397B5A47924FB9768D120C8 /* PasslineTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PasslineTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F46E34D3061B7860C0AF8540 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		FB06836AC3864DABC884D7F4 /* PasslineWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PasslineWidgets.entitlements; sourceTree = "<group>"; };
+		FD993A6ABC488EC098394DD5 /* TripTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripTimelineView.swift; sourceTree = "<group>"; };
+		FDF8F31B090FD388B31A5BF6 /* Passline.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Passline.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		236B6C9F26F0D0FCE7E152E2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63880797059A90BAE22E0956 /* PasslineCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8852803D99223668065BAB68 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C805123E32E527D22B96D825 /* PasslineCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DAE1931AD4861BE317AA6ECB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C0ECB610188F5555FD9C586 /* PasslineCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EB5BD8936779F02A2C77296D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8EBA4CCFB94ED2DE842E19BE /* PasslineCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1E15E694B0D19D8C04044D3C /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F17709319D5025507FA17488 /* SampleDataSeeder.swift */,
+				6D9DFE021B00BE21DB2F77E8 /* WidgetSyncCoordinator.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		27F107678090E00E8EF7A6F3 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				BCE132F4BC5DEC647139C95C /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		4CF2B4D0328076A03F3375BD /* Passline */ = {
+			isa = PBXGroup;
+			children = (
+				EB50554BE4CD9C95A5B49436 /* Assets.xcassets */,
+				C9AACF280212CFA160E633F1 /* Info.plist */,
+				9CE11E752F873F380171C7B5 /* InfoPlist.xcstrings */,
+				A9AD02A29FC738C8DBD86A0F /* Localizable.xcstrings */,
+				FDF8F31B090FD388B31A5BF6 /* Passline.entitlements */,
+				639A258BE406189245B95D07 /* PrivacyInfo.xcprivacy */,
+				A06EF1B637119D6DDC82900E /* DesignSystem */,
+				6361435FABA25F7CBAAC3D7A /* Features */,
+				1E15E694B0D19D8C04044D3C /* Services */,
+			);
+			path = Passline;
+			sourceTree = "<group>";
+		};
+		56F54D228BBEDBCC41567A8E = {
+			isa = PBXGroup;
+			children = (
+				BAB86BB9D48019041E0FC92E /* Packages */,
+				4CF2B4D0328076A03F3375BD /* Passline */,
+				68CA7CBB6040923FC0D16028 /* PasslineShareExtension */,
+				CE398958FD9CECCCCF3B0C90 /* PasslineTests */,
+				95CE54F79D04F0378E064352 /* PasslineWidgets */,
+				87F1B12629C7203951491119 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6361435FABA25F7CBAAC3D7A /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				7A4BBE0168C2FD3B662FF6D8 /* Import */,
+				C2E41E8B5240A02209A9D5D4 /* Root */,
+				27F107678090E00E8EF7A6F3 /* Settings */,
+				7725C4D998AB4ACB01B1E9F1 /* Timeline */,
+				A0887BEE0749E6558DFFA089 /* Trips */,
+				908E22F2E8E533C327B78560 /* VoucherDetail */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		68CA7CBB6040923FC0D16028 /* PasslineShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				4434AAFF58E12D9D47B841D1 /* Info.plist */,
+				B584B150BF5EF26A9902CCD0 /* InfoPlist.xcstrings */,
+				F46E34D3061B7860C0AF8540 /* Localizable.xcstrings */,
+				803D4732FCD9C984C6761A21 /* PasslineShareExtension.entitlements */,
+				6F47CB6CDCADA7A626BE31F0 /* PrivacyInfo.xcprivacy */,
+				EA14F16C7D8849D5E06689EC /* ShareViewController.swift */,
+			);
+			path = PasslineShareExtension;
+			sourceTree = "<group>";
+		};
+		7725C4D998AB4ACB01B1E9F1 /* Timeline */ = {
+			isa = PBXGroup;
+			children = (
+				FD993A6ABC488EC098394DD5 /* TripTimelineView.swift */,
+			);
+			path = Timeline;
+			sourceTree = "<group>";
+		};
+		7A4BBE0168C2FD3B662FF6D8 /* Import */ = {
+			isa = PBXGroup;
+			children = (
+				22E32EC17D3F84C097ACC91F /* ImportFlowSheet.swift */,
+				8875A2AAD9F9CD7E880207CB /* VoucherConfirmSheet.swift */,
+			);
+			path = Import;
+			sourceTree = "<group>";
+		};
+		87F1B12629C7203951491119 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8DA815826421628731B119B7 /* Passline.app */,
+				04ACBA94308EDB34361A254E /* PasslineShareExtension.appex */,
+				F397B5A47924FB9768D120C8 /* PasslineTests.xctest */,
+				C594B8CB837EBDEC0EAA267F /* PasslineWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		908E22F2E8E533C327B78560 /* VoucherDetail */ = {
+			isa = PBXGroup;
+			children = (
+				173A10B8BD43A696ADB75188 /* FullscreenCodeSheet.swift */,
+				8A229833343B288F4C6D88AA /* VoucherDetailView.swift */,
+			);
+			path = VoucherDetail;
+			sourceTree = "<group>";
+		};
+		95CE54F79D04F0378E064352 /* PasslineWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				BF22FD5D1F65FA91AE02246A /* Info.plist */,
+				EEE8AB2303EBFCD8F84520C9 /* InfoPlist.xcstrings */,
+				DB5279D807B1B19FB3F72422 /* Localizable.xcstrings */,
+				50E448BAC6816C6594AD75F7 /* NextVoucherWidget.swift */,
+				FB06836AC3864DABC884D7F4 /* PasslineWidgets.entitlements */,
+				075E2127C3BA71AA07314EEC /* PasslineWidgetsBundle.swift */,
+				59C3AAE337C5A31781CC8FAA /* PrivacyInfo.xcprivacy */,
+				AD232520670C4573F7CD2D65 /* VoucherLiveActivityWidget.swift */,
+			);
+			path = PasslineWidgets;
+			sourceTree = "<group>";
+		};
+		A06EF1B637119D6DDC82900E /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				8B516C77F9CAA459CA4FBB04 /* PasslineBrandMark.swift */,
+				CF3C38376B82B0BBF9B509A7 /* Theme.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		A0887BEE0749E6558DFFA089 /* Trips */ = {
+			isa = PBXGroup;
+			children = (
+				73F19136357477A9064E9964 /* InboxAndTripsView.swift */,
+				C0DE739BA17F855F6DCBDCFD /* TripEditorSheet.swift */,
+			);
+			path = Trips;
+			sourceTree = "<group>";
+		};
+		BAB86BB9D48019041E0FC92E /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				45406D259C213456C8938DBA /* PasslineCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		C2E41E8B5240A02209A9D5D4 /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				7D4E8AD9D67123A1F994BAFF /* ContentView.swift */,
+				E949D84F8B3A5927E9E60E9F /* PasslineApp.swift */,
+			);
+			path = Root;
+			sourceTree = "<group>";
+		};
+		CE398958FD9CECCCCF3B0C90 /* PasslineTests */ = {
+			isa = PBXGroup;
+			children = (
+				60A4DAEEB52894BA24CA3AA5 /* PasslineCoreTests.swift */,
+			);
+			path = PasslineTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		260F2013D8AB0D84C945D5FF /* PasslineWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 854DACA57636D38E582BEB86 /* Build configuration list for PBXNativeTarget "PasslineWidgets" */;
+			buildPhases = (
+				9EEBB81897451709A1A0D45A /* Sources */,
+				840FA567F896947BF2003C22 /* Resources */,
+				8852803D99223668065BAB68 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PasslineWidgets;
+			packageProductDependencies = (
+				E6FFCFBB84CE7F2F694B5935 /* PasslineCore */,
+			);
+			productName = PasslineWidgets;
+			productReference = C594B8CB837EBDEC0EAA267F /* PasslineWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		3A08866FD634C24DB419D91A /* PasslineShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5340CC2B18D13FD2311B819D /* Build configuration list for PBXNativeTarget "PasslineShareExtension" */;
+			buildPhases = (
+				39A39208378F7F935D21220F /* Sources */,
+				94FFAD7F0023477CFEE98F3E /* Resources */,
+				EB5BD8936779F02A2C77296D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PasslineShareExtension;
+			packageProductDependencies = (
+				1CD77FC61446D0A4557DEFB2 /* PasslineCore */,
+			);
+			productName = PasslineShareExtension;
+			productReference = 04ACBA94308EDB34361A254E /* PasslineShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		55E00B0E1DEA47F3C7E9AB07 /* PasslineTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BBD10E7E9F7AE73FBC769786 /* Build configuration list for PBXNativeTarget "PasslineTests" */;
+			buildPhases = (
+				3E8E533C0AC3B8373A7DC8EC /* Sources */,
+				236B6C9F26F0D0FCE7E152E2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				13A4E6C5801B3E456CA9EABC /* PBXTargetDependency */,
+			);
+			name = PasslineTests;
+			packageProductDependencies = (
+				CD9A5250A5A67E14099A3AB0 /* PasslineCore */,
+			);
+			productName = PasslineTests;
+			productReference = F397B5A47924FB9768D120C8 /* PasslineTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A6382644D1ADEED950B021D3 /* Passline */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 095363ABB9F41716ABE853BE /* Build configuration list for PBXNativeTarget "Passline" */;
+			buildPhases = (
+				86D4E2C9453D79CF3BEF8B31 /* Sources */,
+				46E58D988EDAE366B3B31163 /* Resources */,
+				DAE1931AD4861BE317AA6ECB /* Frameworks */,
+				3DA8A5D17779B28A8445AFE1 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				71885BC92E8ED6AE76F2642F /* PBXTargetDependency */,
+				484055EF87933A265B5D7755 /* PBXTargetDependency */,
+			);
+			name = Passline;
+			packageProductDependencies = (
+				7666E192CF4E79B3ADEE8D20 /* PasslineCore */,
+			);
+			productName = Passline;
+			productReference = 8DA815826421628731B119B7 /* Passline.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EC7B12DE31864D1E47DF523C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					260F2013D8AB0D84C945D5FF = {
+						DevelopmentTeam = 6U2H3Z6XV4;
+						ProvisioningStyle = Automatic;
+					};
+					3A08866FD634C24DB419D91A = {
+						DevelopmentTeam = 6U2H3Z6XV4;
+						ProvisioningStyle = Automatic;
+					};
+					55E00B0E1DEA47F3C7E9AB07 = {
+						DevelopmentTeam = 6U2H3Z6XV4;
+						ProvisioningStyle = Automatic;
+					};
+					A6382644D1ADEED950B021D3 = {
+						DevelopmentTeam = 6U2H3Z6XV4;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 99F7A05568F206A1E2550E2B /* Build configuration list for PBXProject "Passline" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"zh-Hans",
+			);
+			mainGroup = 56F54D228BBEDBCC41567A8E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				043DD5453762F4FA7B468C94 /* XCLocalSwiftPackageReference "Packages/PasslineCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 87F1B12629C7203951491119 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A6382644D1ADEED950B021D3 /* Passline */,
+				3A08866FD634C24DB419D91A /* PasslineShareExtension */,
+				260F2013D8AB0D84C945D5FF /* PasslineWidgets */,
+				55E00B0E1DEA47F3C7E9AB07 /* PasslineTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		46E58D988EDAE366B3B31163 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35C9A6A818BD7720A93286DE /* Assets.xcassets in Resources */,
+				966DBD607557ACD9967AB948 /* InfoPlist.xcstrings in Resources */,
+				FD4D5537198976E8D463A619 /* Localizable.xcstrings in Resources */,
+				0DD65634E77D71A0F8880128 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		840FA567F896947BF2003C22 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E2B09B20DBC530AD47527B2 /* InfoPlist.xcstrings in Resources */,
+				5859EC606F2E3756B3C99C87 /* Localizable.xcstrings in Resources */,
+				A9A72286B6288556AF9A1940 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94FFAD7F0023477CFEE98F3E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A218650ACD409CA04BE0807A /* InfoPlist.xcstrings in Resources */,
+				2C440A3FAD5EF7B322D1A564 /* Localizable.xcstrings in Resources */,
+				122F0421AC638A216C40B68A /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		39A39208378F7F935D21220F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				607C1964956C3C869B424831 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3E8E533C0AC3B8373A7DC8EC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA92ECD8B6D102734A47CD72 /* PasslineCoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		86D4E2C9453D79CF3BEF8B31 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4540E292940830AC6EE2F741 /* ContentView.swift in Sources */,
+				10ADC1C6C02554857698198E /* FullscreenCodeSheet.swift in Sources */,
+				F0F78451416F43761AC6F4A2 /* ImportFlowSheet.swift in Sources */,
+				C40AA754B8F051F59582C53E /* InboxAndTripsView.swift in Sources */,
+				AEFAD54C565E6DCE47624D6D /* PasslineApp.swift in Sources */,
+				97DE58663AB448B0F4070F08 /* PasslineBrandMark.swift in Sources */,
+				DA6B0E67C0738F3F536F887F /* SampleDataSeeder.swift in Sources */,
+				24084071B0240F59EDB0393F /* SettingsView.swift in Sources */,
+				15BFB1862F39A14D5BAEC26F /* Theme.swift in Sources */,
+				14BE58646BECE3124BBC4C4E /* TripEditorSheet.swift in Sources */,
+				1750C81D7187492A92EB3876 /* TripTimelineView.swift in Sources */,
+				99CC0B782B10F5616E35EF00 /* VoucherConfirmSheet.swift in Sources */,
+				B73D0C193B3D3C08AD62E998 /* VoucherDetailView.swift in Sources */,
+				19F345032214633AEED8ABCC /* WidgetSyncCoordinator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9EEBB81897451709A1A0D45A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B751ABF88CD5109B251AA7FD /* NextVoucherWidget.swift in Sources */,
+				01AE9C023A513335D6A84FDF /* PasslineWidgetsBundle.swift in Sources */,
+				1BEB6F0CF1755029DE4D747C /* VoucherLiveActivityWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		13A4E6C5801B3E456CA9EABC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A6382644D1ADEED950B021D3 /* Passline */;
+			targetProxy = 60CB259F7BA46B5F5BBFF1E9 /* PBXContainerItemProxy */;
+		};
+		484055EF87933A265B5D7755 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 260F2013D8AB0D84C945D5FF /* PasslineWidgets */;
+			targetProxy = ADCBD906964E10C70A97C7E3 /* PBXContainerItemProxy */;
+		};
+		71885BC92E8ED6AE76F2642F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3A08866FD634C24DB419D91A /* PasslineShareExtension */;
+			targetProxy = 7AC3D365536C08F11E372904 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0579354466478637C904F743 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 6U2H3Z6XV4;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		2BB86B36C4182C893FF4E366 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 6U2H3Z6XV4;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3C75DB24BD7C8A26C46AED74 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.mercwhl.PasslineTests;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Passline.app/Passline";
+			};
+			name = Release;
+		};
+		42E8DD0415199F5B4F424612 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PasslineWidgets/PasslineWidgets.entitlements;
+				INFOPLIST_FILE = PasslineWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.mercwhl.Passline.Widgets;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		63081AC6C076327C034EBEB5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PasslineShareExtension/PasslineShareExtension.entitlements;
+				INFOPLIST_FILE = PasslineShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.mercwhl.Passline.ShareExtension;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A42D206B0DC0263E66B363D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PasslineShareExtension/PasslineShareExtension.entitlements;
+				INFOPLIST_FILE = PasslineShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.mercwhl.Passline.ShareExtension;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B9333DB5F12F476EA2642097 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.mercwhl.PasslineTests;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Passline.app/Passline";
+			};
+			name = Debug;
+		};
+		C4F86C0807726CEFDDE9D88B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PasslineWidgets/PasslineWidgets.entitlements;
+				INFOPLIST_FILE = PasslineWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.mercwhl.Passline.Widgets;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D8C3E6056FE0324CF3705E3F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Passline/Passline.entitlements;
+				INFOPLIST_FILE = Passline/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.mercwhl.Passline;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E2E3D9462E145BD4ADE823B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Passline/Passline.entitlements;
+				INFOPLIST_FILE = Passline/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.mercwhl.Passline;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		095363ABB9F41716ABE853BE /* Build configuration list for PBXNativeTarget "Passline" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D8C3E6056FE0324CF3705E3F /* Debug */,
+				E2E3D9462E145BD4ADE823B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5340CC2B18D13FD2311B819D /* Build configuration list for PBXNativeTarget "PasslineShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A42D206B0DC0263E66B363D2 /* Debug */,
+				63081AC6C076327C034EBEB5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		854DACA57636D38E582BEB86 /* Build configuration list for PBXNativeTarget "PasslineWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C4F86C0807726CEFDDE9D88B /* Debug */,
+				42E8DD0415199F5B4F424612 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		99F7A05568F206A1E2550E2B /* Build configuration list for PBXProject "Passline" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2BB86B36C4182C893FF4E366 /* Debug */,
+				0579354466478637C904F743 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BBD10E7E9F7AE73FBC769786 /* Build configuration list for PBXNativeTarget "PasslineTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B9333DB5F12F476EA2642097 /* Debug */,
+				3C75DB24BD7C8A26C46AED74 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		043DD5453762F4FA7B468C94 /* XCLocalSwiftPackageReference "Packages/PasslineCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/PasslineCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1CD77FC61446D0A4557DEFB2 /* PasslineCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PasslineCore;
+		};
+		7666E192CF4E79B3ADEE8D20 /* PasslineCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PasslineCore;
+		};
+		CD9A5250A5A67E14099A3AB0 /* PasslineCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PasslineCore;
+		};
+		E6FFCFBB84CE7F2F694B5935 /* PasslineCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PasslineCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = EC7B12DE31864D1E47DF523C /* Project object */;
+}

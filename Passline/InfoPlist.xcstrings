@@ -1,0 +1,23 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passline uses the camera to scan QR codes and barcodes on paper tickets or screens."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passline 需要相机权限来扫描纸质或屏幕上的门票二维码与条形码。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
