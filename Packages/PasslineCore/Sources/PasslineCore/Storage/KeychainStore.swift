@@ -69,11 +69,27 @@ public enum AIParsingStrategy: String, CaseIterable, Codable, Sendable, Identifi
         }
     }
 
+    public static func availableStrategies(
+        allowCloudAI: Bool = StorefrontCompliance.isCloudBYOKAllowed
+    ) -> [AIParsingStrategy] {
+        allowCloudAI ? allCases : [.onDeviceFirst, .offlineOnly]
+    }
+
     public var subtitle: String {
+        subtitle(allowCloudAI: StorefrontCompliance.isCloudBYOKAllowed)
+    }
+
+    public func subtitle(allowCloudAI: Bool) -> String {
         switch self {
-        case .onDeviceFirst: String(localized: "Uses Apple's free on-device model first, falling back to optional Cloud AI or local extraction.", bundle: .module)
-        case .cloudFirst: String(localized: "Uses your configured OpenAI / Gemini API first, falling back to on-device or local extraction when offline.", bundle: .module)
-        case .offlineOnly: String(localized: "Never sends network requests—extracts barcodes via local Vision and lets you fill details manually.", bundle: .module)
+        case .onDeviceFirst:
+            if allowCloudAI {
+                return String(localized: "Uses Apple's free on-device model first, falling back to optional Cloud AI or local extraction.", bundle: .module)
+            }
+            return String(localized: "Uses Apple's free on-device model first, falling back to local offline extraction.", bundle: .module)
+        case .cloudFirst:
+            return String(localized: "Uses your configured OpenAI / Gemini API first, falling back to on-device or local extraction when offline.", bundle: .module)
+        case .offlineOnly:
+            return String(localized: "Never sends network requests—extracts barcodes via local Vision and lets you fill details manually.", bundle: .module)
         }
     }
 }
@@ -177,7 +193,15 @@ public struct AIConfiguration: Codable, Sendable, Equatable {
     }
 
     public var canUseCloudAI: Bool {
-        hasConfiguredCloudKey && hasConsentedToCloudAIDataSharing
+        canUseCloudAI(isChinaMainland: StorefrontCompliance.isChinaMainland)
+    }
+
+    public func canUseCloudAI(
+        isChinaMainland: Bool,
+        apiKeyOverride: String? = nil
+    ) -> Bool {
+        let effectiveKey = (apiKeyOverride ?? activeAPIKey).trimmingCharacters(in: .whitespacesAndNewlines)
+        return !isChinaMainland && !effectiveKey.isEmpty && hasConsentedToCloudAIDataSharing
     }
 
     public static func load() -> AIConfiguration {

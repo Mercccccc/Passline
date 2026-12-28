@@ -2,7 +2,8 @@ import Foundation
 
 /// Direct device-to-provider BYOK Cloud AI parser supporting OpenAI-compatible and Google Gemini native endpoints.
 public enum CloudBYOKParser {
-    public enum CloudError: Error, LocalizedError {
+    public enum CloudError: Error, LocalizedError, Equatable {
+        case unavailableInRegion
         case missingAPIKey
         case consentRequired
         case invalidURL
@@ -11,6 +12,8 @@ public enum CloudBYOKParser {
 
         public var errorDescription: String? {
             switch self {
+            case .unavailableInRegion:
+                return String(localized: "Cloud AI is not available in this region.", bundle: .module)
             case .missingAPIKey:
                 return String(localized: "Cloud AI API key is not configured.", bundle: .module)
             case .consentRequired:
@@ -66,9 +69,16 @@ public enum CloudBYOKParser {
     }
     """
 
-    public static func parse(bundle: ExtractedInputBundle, config: AIConfiguration) async throws -> ParsedVoucherDraft {
+    public static func parse(
+        bundle: ExtractedInputBundle,
+        config: AIConfiguration,
+        isChinaMainland: Bool = StorefrontCompliance.isChinaMainland,
+        apiKeyOverride: String? = nil
+    ) async throws -> ParsedVoucherDraft {
+        // Hard defense-in-depth gate: never allow outbound third-party Cloud AI requests in China Mainland.
+        guard !isChinaMainland else { throw CloudError.unavailableInRegion }
         guard config.hasConsentedToCloudAIDataSharing else { throw CloudError.consentRequired }
-        let apiKey = config.activeAPIKey
+        let apiKey = (apiKeyOverride ?? config.activeAPIKey).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !apiKey.isEmpty else { throw CloudError.missingAPIKey }
 
         let jsonString: String

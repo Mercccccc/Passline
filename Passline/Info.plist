@@ -78,6 +78,7 @@
 	<array>
 		<string>comgooglemaps</string>
 		<string>googlemaps</string>
+		<string>iosamap</string>
 	</array>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>

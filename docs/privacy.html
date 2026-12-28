@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — Passline</title>
-  <meta name="description" content="Passline Privacy Policy: offline-first local storage, private iCloud sync, optional user-configured BYOK AI, and zero tracking.">
+  <meta name="description" content="Passline Privacy Policy: offline-first local storage, private iCloud sync, on-device parsing, and zero tracking.">
   <link rel="stylesheet" href="styles.css">
   <script src="lang.js"></script>
 </head>
@@ -36,7 +36,8 @@
           <rect x="41.5" y="42" width="2.2" height="6.5" rx="1" fill="#334155"/>
           <rect x="46" y="42" width="2.2" height="6.5" rx="1" fill="#334155"/>
         </svg>
-        <span>Passline</span>
+        <span class="lang-en">Passline</span>
+        <span class="lang-zh">途票夹</span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -66,7 +67,7 @@
       <h1 class="lang-zh">隐私政策</h1>
       <p class="doc-meta">
         <span class="lang-en">Effective Date: April 2026 &middot; App: Passline for iOS</span>
-        <span class="lang-zh">生效日期：2026 年 4 月 &middot; 适用应用：Passline (iOS)</span>
+        <span class="lang-zh">生效日期：2026 年 4 月 &middot; 适用应用：途票夹 (iOS)</span>
       </p>
     </div>
 
@@ -92,7 +93,7 @@
         </tr>
         <tr>
           <th>Optional Cloud AI (BYOK)</th>
-          <td>Disabled by default. Only if you explicitly enter your own OpenAI-compatible or Google Gemini API key and consent, Passline sends compressed voucher images and/or OCR text directly from your device to your chosen AI provider.</td>
+          <td>Available only in regions outside China Mainland and disabled by default. Only if you are outside China Mainland, explicitly enter your own OpenAI-compatible or Google Gemini API key, and grant consent, Passline sends compressed voucher images and/or OCR text directly from your device to your chosen AI provider. In China Mainland, all third-party cloud AI UI and network calls are disabled.</td>
         </tr>
       </table>
 
@@ -112,9 +113,9 @@
         If you are signed out of iCloud or disable iCloud for Passline in iOS Settings, Passline automatically operates in local-only offline mode.
       </p>
 
-      <h2>4. Optional Third-Party Cloud AI (Bring Your Own Key)</h2>
+      <h2>4. Optional Third-Party Cloud AI (Bring Your Own Key &mdash; Outside China Mainland)</h2>
       <p>
-        Passline works 100% offline and on-device without configuring any cloud AI service. As an optional power-user feature, you may choose to enter your own API key for an OpenAI-compatible endpoint or Google Gemini in <strong>Settings &rarr; Optional Cloud AI</strong>.
+        Passline works 100% offline and on-device everywhere without configuring any cloud AI service. In regions <strong>outside China Mainland</strong>, power users may optionally choose to enter their own API key for an OpenAI-compatible endpoint or Google Gemini in <strong>Settings &rarr; Optional Cloud AI</strong>. For the China Mainland App Store region (<code>CHN</code>), optional third-party cloud AI is disabled at both the UI and network layers, and only offline Vision OCR, local heuristics, and Apple&rsquo;s on-device Foundation Models run.
       </p>
       <ul>
         <li><strong>Explicit User Action &amp; Consent:</strong> No voucher data is ever sent to any third-party AI service unless you explicitly configure your own API key, grant consent in Settings, and select a cloud parsing mode or tap &ldquo;Re-parse with Cloud AI&rdquo;.</li>
@@ -129,7 +130,7 @@
         <li><strong>Camera:</strong> Requested only when you open the live barcode scanner (powered by Apple VisionKit) to scan a printed or on-screen ticket QR/barcode. Camera video is processed solely in real time on-device and is never recorded or transmitted.</li>
         <li><strong>Photos &amp; Files:</strong> Passline uses Apple&rsquo;s privacy-preserving system pickers (<code>PhotosPicker</code>, Document Picker, and iOS Share Sheet). Passline only receives the specific images, PDFs, or files you explicitly select.</li>
         <li><strong>Clipboard:</strong> Passline only reads the clipboard when you explicitly tap the system Paste button inside the text import sheet, and writes to the clipboard only when you tap Copy on a confirmation code, PIN, or address.</li>
-        <li><strong>Maps &amp; External Links:</strong> Tapping navigation buttons opens Apple Maps or Google Maps with the voucher&rsquo;s venue name or address. Tapping a saved booking URL opens Safari. Passline does not request your GPS location.</li>
+        <li><strong>Maps &amp; External Links:</strong> Tapping navigation buttons opens Apple Maps along with Google Maps (or Amap / 高德地图 in China Mainland) with the voucher&rsquo;s venue name or address. Tapping a saved booking URL opens Safari. Passline does not request your GPS location.</li>
         <li><strong>Companion Sharing (<code>.travelpack</code>):</strong> Exporting a trip or voucher creates a local archive file shared exclusively through the standard iOS Share Sheet (e.g., AirDrop or Messages) when you choose to share it.</li>
       </ul>
 
@@ -157,91 +158,98 @@
     <!-- SIMPLIFIED CHINESE VERSION -->
     <article class="doc-body lang-zh">
       <div class="callout">
-        <strong>隐私摘要：</strong>Passline 是一款 100% 离线优先、隐私优先的旅行票据工具。我们不运营任何自有后端服务器，不需要注册或登录账号，也不收集、出售或追踪你的任何个人数据。你的票据数据仅保存在你的本机设备中，并在你登录 Apple iCloud 时通过你个人的 iCloud 私有数据库同步。
+        <strong>隐私摘要：</strong>途票夹是一款 100% 离线优先、隐私优先的旅行票据工具。开发者不运营任何自有后端服务器，不需要注册或登录账号，也不收集、存储、出售或追踪你的任何个人信息。你的全部票据数据仅保存在你的本机设备中，并在你登录 Apple iCloud 时通过你个人的 iCloud 私有数据库同步。
       </div>
 
       <h2>1. 数据处理一览</h2>
       <table class="summary-table">
         <tr>
           <th>开发者服务器</th>
-          <td>无。Passline 不会将你的行程、票据或个人信息上传至开发者服务器。</td>
+          <td>无。途票夹不会将你的行程、票据或任何个人信息上传至开发者服务器。</td>
         </tr>
         <tr>
           <th>账号与追踪</th>
-          <td>无需登录，不集成任何第三方统计分析 SDK 或广告 SDK，不进行跨 App 追踪（无 IDFA）。</td>
+          <td>无需注册或登录，不集成任何第三方统计分析、广告或外部 AI SDK，不进行跨 App 追踪（无 IDFA）。</td>
         </tr>
         <tr>
           <th>本地与 iCloud 存储</th>
-          <td>旅程、票据、条码、PDF、截图、确认号、门禁密码与备注保存在本机，并在登录 iCloud 时自动通过你的 Apple iCloud 私有库（CloudKit）同步。</td>
+          <td>旅程、票据、条码、PDF、截图、确认号、门禁密码与备注全部保存在本机设备中；在你登录 iCloud 时，仅通过你个人的 Apple iCloud 私有库（CloudKit）同步（中国大陆 Apple 账户由云上贵州依法托管）。</td>
         </tr>
         <tr>
-          <th>可选自带云端 AI（BYOK）</th>
-          <td>默认关闭。仅当你主动填写自己的 OpenAI 兼容或 Google Gemini API Key 并明确同意后，Passline 才会将票据压缩预览图和/或 OCR 文本从设备直连发往你指定的 AI 服务商。</td>
+          <th>离线与端侧智能解析</th>
+          <td>100% 本地与端侧运行——包括离线 Apple Vision 条码识别、多语种 OCR、本地规则提取、PDFKit / <code>.pkpass</code> 原生解析，以及支持设备上的 Apple 端侧智能模型（FoundationModels）。中国大陆区域不提供或接入任何第三方云端 AI 服务。</td>
         </tr>
       </table>
 
       <h2>2. 存储在你本机设备上的数据</h2>
       <p>
-        当你在 Passline 中导入门票、PDF、截图、<code>.pkpass</code> 文件、酒店确认邮件或新建旅程时，所有结构化信息（标题、票面时间、确认号、门禁密码、地点与备注）及原始附件均保存在本机 SwiftData 数据库中，并通过 Apple App Group 安全共享给 Passline 系统共享扩展与桌面/锁屏小组件。
+        当你在途票夹中导入门票、PDF、截图、<code>.pkpass</code> 文件、酒店确认邮件或新建旅程时，所有结构化信息（标题、票面时间、确认号、门禁密码、地点与备注）及原始附件均保存在本机 SwiftData 数据库中，并通过 Apple App Group 安全共享给途票夹系统共享扩展（「存入途票夹」）与桌面/锁屏小组件（「途票夹小组件」）。
       </p>
       <p>
-        本地解析流程——包括 Apple Vision 条码检测、Vision 多语种文字识别（OCR）、PDFKit 渲染、<code>.pkpass</code> 原生解析以及 Apple 端侧 Foundation Models——均在你的 iPhone 本地完成，无需联网。
+        全部票据解析流程——包括 Apple Vision 条码检测、Vision 多语种文字识别（OCR）、本地启发式规则提取、PDFKit 渲染、<code>.pkpass</code> 原生解析以及兼容设备上的 Apple 端侧智能模型（FoundationModels）——均在你的 iPhone 本地完成，无需联网，票据内容不会上传至开发者或任何第三方云端服务。
       </p>
 
       <h2>3. Apple iCloud（CloudKit）私有同步</h2>
       <p>
-        当你的设备登录了 Apple iCloud 时，Passline 会使用 Apple CloudKit 私有数据库（<code>iCloud.cn.mercwhl.Passline</code>）在你的个人 Apple 设备间自动同步票据与旅程。该数据完全归属于你的个人 Apple 账户私有容器，开发者无法查看或访问。相关服务受 <a href="https://www.apple.com/legal/privacy/szh/" rel="noopener noreferrer">Apple 隐私政策</a>约束。
+        当你的设备登录了 Apple iCloud 时，途票夹会使用 Apple CloudKit 私有数据库（<code>iCloud.cn.mercwhl.Passline</code>）在你的个人 Apple 设备间自动同步票据与旅程。该数据完全归属于你的个人 Apple 账户私有空间，开发者无法查看、访问或导出。对于中国大陆地区的 Apple 账户，iCloud 服务依法由云上贵州运营，相关数据处理受 <a href="https://www.apple.com/legal/privacy/szh/" rel="noopener noreferrer">Apple 隐私政策</a> 约束。
       </p>
       <p>
-        如果你未登录 iCloud 或在 iOS 系统设置中关闭了 Passline 的 iCloud 权限，应用将自动以纯本地离线模式正常运行。
+        如果你未登录 iCloud 或在 iOS 系统设置中关闭了途票夹的 iCloud 权限，应用将自动以纯本地离线模式正常运行。
       </p>
 
-      <h2>4. 可选第三方云端 AI（自带 API Key / BYOK）</h2>
+      <h2>4. 《中华人民共和国个人信息保护法》（PIPL）合规与用户权利说明</h2>
       <p>
-        Passline 无需配置任何云端 AI 即可 100% 离线及端侧使用。作为面向进阶用户的可选增强功能，你可以在<strong>设置 &rarr; 可选云端 AI</strong>中填入自己的 OpenAI 兼容或 Google Gemini API Key。
+        我们高度重视并严格遵守《中华人民共和国个人信息保护法》（PIPL）及相关法律法规，以「零服务端收集、数据归用户所有」为核心架构保障你的个人信息权益：
       </p>
       <ul>
-        <li><strong>明确授权后才发送：</strong>在你主动配置 API Key、确认隐私授权并启用云端解析或点击「云端重识别」之前，应用绝不会向任何第三方 AI 发送数据。</li>
-        <li><strong>发送的数据内容：</strong>根据你的设置，Passline 会发送本地提取的 OCR/PDF 文本、文件名/链接以及最多 2 张压缩后的票据 JPEG 预览图。由于旅行票据可能包含姓名、订单号、地址或门禁密码等个人信息，你可以在设置中开启<strong>「隐私模式：仅向云端发送本地 OCR 文本」</strong>，避免上传任何图片。</li>
-        <li><strong>设备直连、零中转：</strong>请求通过 HTTPS 从你的设备直连至你配置的模型服务地址（默认为 OpenAI 或 Google Gemini，或你自定义的 Base URL）。Passline 不设中转服务器，不记录任何请求内容或密钥。</li>
-        <li><strong>钥匙串安全保护：</strong>你的 API Key 仅保存在本机加密的 iOS 钥匙串（Keychain）中，随时可清空并保存以彻底删除。</li>
-        <li><strong>第三方服务政策：</strong>通过你个人 API Key 发送的数据直接由你选择的服务商依据其隐私政策处理（如 <a href="https://openai.com/policies/privacy-policy" rel="noopener noreferrer">OpenAI 隐私政策</a> 或 <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google 隐私政策</a>）。</li>
+        <li><strong>零收集与零跨境传输：</strong>开发者不收集、不存储、不共享、也不向境外传输你的任何个人信息。你的全部旅行票据、确认号与附件仅保存在你的本地设备中（以及你主动开启的个人 Apple iCloud 私有空间中）。</li>
+        <li><strong>查阅、更正与可携带权：</strong>你可以随时在应用内查阅、编辑任意票据与旅程信息，也可通过 <code>.travelpack</code> 离线导出功能将个人行程与票据打包备份。</li>
+        <li><strong>随时删除权：</strong>你可以随时在应用内左滑或进入详情页删除单张票据或整趟旅程；卸载途票夹即可彻底删除本机存储的全部应用数据；如需同时清除云端同步副本，可随时前往 iOS「设置 &rarr; Apple 账户 &rarr; iCloud」中关闭并删除途票夹的 iCloud 数据。</li>
+        <li><strong>无自动化画像与无第三方云端 AI：</strong>应用不建立用户画像，不推送个性化广告；中国大陆区域不提供或接入任何第三方云端生成式 AI 服务。</li>
       </ul>
 
       <h2>5. 设备权限与系统能力说明</h2>
       <ul>
         <li><strong>相机权限：</strong>仅在你打开「相机扫一扫」（基于 Apple VisionKit）扫描纸质或屏幕二维码/条形码时请求。相机画面仅在端侧实时识别，不会录制、保存或上传。</li>
-        <li><strong>相册与文件：</strong>采用 Apple 系统级隐私选择器（<code>PhotosPicker</code>、系统文件选择器与系统共享菜单），Passline 仅接收你主动勾选的特定照片或文件。</li>
+        <li><strong>相册与文件：</strong>采用 Apple 系统级隐私选择器（<code>PhotosPicker</code>、系统文件选择器与系统共享菜单），途票夹仅接收你主动勾选的特定照片或文件。</li>
         <li><strong>剪贴板：</strong>仅在你于文字导入页主动点击系统「粘贴」按钮时读取剪贴板；仅在你点击复制确认号、密码或地址时写入剪贴板。</li>
-        <li><strong>地图导航与外部链接：</strong>点击导航按钮将唤起 Apple 地图或 Google Maps 并传入票据地点/地址；点击保存的预约网页将在 Safari 中打开。Passline 不请求你的实时 GPS 定位权限。</li>
+        <li><strong>地图导航与外部链接：</strong>点击导航按钮将唤起 <strong>Apple 地图</strong> 或 <strong>高德地图</strong> 并传入票据地点或地址；点击保存的预约网页将在 Safari 中打开。途票夹不请求你的实时 GPS 定位权限。</li>
         <li><strong>同行人分享（<code>.travelpack</code>）：</strong>导出旅程或票据仅在本地生成压缩分享包，由你通过系统分享菜单（如隔空投送 AirDrop）自行发给同行人。</li>
       </ul>
 
       <h2>6. 数据留存与删除</h2>
       <p>
-        由于所有数据均保存在你的本机与个人 iCloud 私有库中，你对数据拥有完全控制权。你可以随时在应用内删除任意票据、旅程或已保存的 API Key，卸载应用即可清除全部本地数据，亦可在 iOS「设置 &rarr; Apple 账户 &rarr; iCloud」中管理或删除云端同步数据。
+        由于所有数据均保存在你的本机与个人 iCloud 私有库中，你对数据留存与删除拥有完全自主权。你可以随时在应用内删除任意单张票据或整趟旅程，卸载应用即可立即清除全部本机数据，亦可在 iOS「设置 &rarr; Apple 账户 &rarr; iCloud」中随时管理或彻底删除云端同步数据。
       </p>
 
-      <h2>7. 儿童隐私</h2>
+      <h2>7. 未成年人及儿童隐私保护</h2>
       <p>
-        Passline 适用年龄为 4+，不会主动收集包括儿童在内的任何用户的个人信息。
+        途票夹适用年龄为 4+，不会收集包括未满 14 周岁未成年人在内的任何用户的个人信息。
       </p>
 
       <h2>8. 隐私政策更新</h2>
       <p>
-        若 Passline 功能发生变更，我们可能会更新本隐私政策，并在本页面公布最新生效日期。
+        若途票夹功能发生变更，我们可能会更新本隐私政策，并在本页面公布最新生效日期。
       </p>
 
       <h2>9. 联系我们</h2>
       <p>
-        如对本隐私政策有任何疑问或建议，请通过电子邮件联系开发者：<a href="mailto:mercccccc02@gmail.com">mercccccc02@gmail.com</a>。
+        如对本隐私政策或个人信息保护有任何疑问、意见或请求，请通过电子邮件联系开发者：<a href="mailto:mercccccc02@gmail.com">mercccccc02@gmail.com</a>。
       </p>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 Passline (merc)</div>
+      <div class="footer-meta">
+        <span class="lang-en">&copy; 2026 Passline (merc)</span>
+        <span class="lang-zh">&copy; 2026 途票夹</span>
+        <!-- MIIT ICP Filing Slot (部署至阿里云已完成备案的国内自定义域名时取消注释并替换为正式备案号):
+        <span class="footer-icp">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备XXXXXXXX号-X</a>
+        </span>
+        -->
+      </div>
       <div class="footer-links">
         <a href="index.html">
           <span class="lang-en">Overview</span>

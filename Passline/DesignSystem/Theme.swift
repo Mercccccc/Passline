@@ -96,7 +96,19 @@ enum Haptics {
 
 // MARK: - Maps Deep-Linking
 
+enum MapNavigationProvider: String, CaseIterable, Equatable, Sendable {
+    case appleMaps
+    case amap
+    case googleMaps
+}
+
 enum MapsNavigator {
+    static func availableProviders(
+        isChinaMainland: Bool = StorefrontCompliance.isChinaMainland
+    ) -> [MapNavigationProvider] {
+        isChinaMainland ? [.appleMaps, .amap] : [.appleMaps, .googleMaps]
+    }
+
     @MainActor
     static var hasGoogleMaps: Bool {
         guard let url = URL(string: "comgooglemaps://") else { return false }
@@ -104,7 +116,12 @@ enum MapsNavigator {
     }
 
     @MainActor
-    static func openAppleMaps(name: String, address: String, latitude: Double?, longitude: Double?) {
+    static var hasAmap: Bool {
+        guard let url = URL(string: "iosamap://") else { return false }
+        return UIApplication.shared.canOpenURL(url)
+    }
+
+    static func appleMapsURL(name: String, address: String, latitude: Double?, longitude: Double?) -> URL? {
         let query = [name, address].filter { !$0.isEmpty }.joined(separator: " ")
         var components = URLComponents(string: "https://maps.apple.com/")!
         var items: [URLQueryItem] = []
@@ -117,7 +134,84 @@ enum MapsNavigator {
             items.append(.init(name: "q", value: query))
         }
         components.queryItems = items
-        if let url = components.url {
+        return components.url
+    }
+
+    static func amapAppURL(name: String, address: String, latitude: Double?, longitude: Double?) -> URL? {
+        if let lat = latitude, let lon = longitude {
+            let poiName = !name.isEmpty ? name : address
+            var components = URLComponents()
+            components.scheme = "iosamap"
+            components.host = "viewMap"
+            components.queryItems = [
+                .init(name: "sourceApplication", value: "Passline"),
+                .init(name: "poiname", value: poiName),
+                .init(name: "lat", value: String(lat)),
+                .init(name: "lon", value: String(lon)),
+                .init(name: "dev", value: "0")
+            ]
+            return components.url
+        } else {
+            let query = [name, address].filter { !$0.isEmpty }.joined(separator: " ")
+            var components = URLComponents()
+            components.scheme = "iosamap"
+            components.host = "poi"
+            components.queryItems = [
+                .init(name: "sourceApplication", value: "Passline"),
+                .init(name: "name", value: query)
+            ]
+            return components.url
+        }
+    }
+
+    static func amapWebURL(name: String, address: String, latitude: Double?, longitude: Double?) -> URL? {
+        if let lat = latitude, let lon = longitude {
+            let poiName = !name.isEmpty ? name : address
+            var components = URLComponents(string: "https://uri.amap.com/marker")!
+            components.queryItems = [
+                .init(name: "position", value: "\(lon),\(lat)"),
+                .init(name: "name", value: poiName)
+            ]
+            return components.url
+        } else {
+            let query = [name, address].filter { !$0.isEmpty }.joined(separator: " ")
+            var components = URLComponents(string: "https://uri.amap.com/search")!
+            components.queryItems = [
+                .init(name: "keyword", value: query)
+            ]
+            return components.url
+        }
+    }
+
+    static func amapURL(
+        name: String,
+        address: String,
+        latitude: Double?,
+        longitude: Double?,
+        isAmapInstalled: Bool
+    ) -> URL? {
+        if isAmapInstalled {
+            return amapAppURL(name: name, address: address, latitude: latitude, longitude: longitude)
+        }
+        return amapWebURL(name: name, address: address, latitude: latitude, longitude: longitude)
+    }
+
+    @MainActor
+    static func openAppleMaps(name: String, address: String, latitude: Double?, longitude: Double?) {
+        if let url = appleMapsURL(name: name, address: address, latitude: latitude, longitude: longitude) {
+            UIApplication.shared.open(url)
+        }
+    }
+
+    @MainActor
+    static func openAmap(name: String, address: String, latitude: Double?, longitude: Double?) {
+        if let url = amapURL(
+            name: name,
+            address: address,
+            latitude: latitude,
+            longitude: longitude,
+            isAmapInstalled: hasAmap
+        ) {
             UIApplication.shared.open(url)
         }
     }

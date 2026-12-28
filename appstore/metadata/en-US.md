@@ -15,7 +15,7 @@
 - **Age Rating**: `4+`
 - **Copyright**: `© 2026 merc`
 - **Pricing**: `Free`
-- **Availability / Territories**: `Worldwide (excluding China Mainland for v1.0)`
+- **Availability / Territories**: `Worldwide (v1.0.0 excludes China Mainland; China Mainland CHN planned for v1.0.1 post-MIIT ICP filing)`
 - **Privacy Policy URL**: `https://mercccccc.github.io/Passline/privacy.html` *(deploy `docs/` via GitHub Pages or swap to your live HTTPS domain)*
 - **Support URL**: `https://mercccccc.github.io/Passline/support.html`
 - **Marketing URL** *(optional)*: `https://mercccccc.github.io/Passline/`
@@ -70,7 +70,7 @@ WIDGETS & DYNAMIC ISLAND
 PRIVACY-FIRST & OFFLINE BY DESIGN
 • No accounts, no logins, no proprietary servers, and no tracking.
 • Uses offline Vision barcode/OCR extraction and free on-device Apple Foundation Models by default.
-• Optional Bring-Your-Own-Key (BYOK) Cloud AI lets power users connect their own OpenAI-compatible or Google Gemini API key directly from the device (stored locally in iOS Keychain), with an OCR-text-only privacy mode.
+• Optional Bring-Your-Own-Key (BYOK) Cloud AI (available outside China Mainland) lets power users connect their own OpenAI-compatible or Google Gemini API key directly from the device (stored locally in iOS Keychain), with an OCR-text-only privacy mode.
 • Sync privately across your own Apple devices with iCloud, and share full trips offline with travel companions via .travelpack files.
 ```
 

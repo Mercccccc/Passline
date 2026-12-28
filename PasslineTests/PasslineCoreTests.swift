@@ -220,11 +220,11 @@ struct PasslineCoreTests {
         """.data(using: .utf8)!
         let decoded = try JSONDecoder().decode(AIConfiguration.self, from: legacyJSON)
         #expect(decoded.hasConsentedToCloudAIDataSharing == false)
-        #expect(decoded.canUseCloudAI == false)
+        #expect(decoded.canUseCloudAI(isChinaMainland: false) == false)
 
         let bundle = DocumentExtractor.extractPlainText("Sample Ticket 2026-05-01")
         do {
-            _ = try await CloudBYOKParser.parse(bundle: bundle, config: decoded)
+            _ = try await CloudBYOKParser.parse(bundle: bundle, config: decoded, isChinaMainland: false)
             Issue.record("Expected CloudBYOKParser.CloudError.consentRequired")
         } catch let error as CloudBYOKParser.CloudError {
             if case .consentRequired = error {
@@ -288,5 +288,244 @@ struct PasslineCoreTests {
         for brand in forbiddenBrands {
             #expect(!allText.contains(brand), "Demo data should not contain third-party trademark: \(brand)")
         }
+    }
+}
+
+@Suite("China Mainland Compliance & Maps Tests", .serialized)
+struct ChinaMainlandComplianceTests {
+    @Test("StorefrontCompliance evaluates CHN storefront and CN locale fallback accurately")
+    func testStorefrontEvaluationRules() {
+        // Explicit CHN storefront wins regardless of locale
+        #expect(StorefrontCompliance.evaluateIsChinaMainland(storefrontCountryCode: "CHN", localeRegionCode: "US") == true)
+        #expect(StorefrontCompliance.evaluateIsChinaMainland(storefrontCountryCode: " chn ", localeRegionCode: nil) == true)
+        #expect(StorefrontCompliance.evaluateIsChinaMainland(storefrontCountryCode: "CHN", localeRegionCode: "CN") == true)
+
+        // Explicit non-CHN storefront wins even if device locale region is CN
+        #expect(StorefrontCompliance.evaluateIsChinaMainland(storefrontCountryCode: "USA", localeRegionCode: "CN") == false)
+        #expect(StorefrontCompliance.evaluateIsChinaMainland(storefrontCountryCode: "JPN", localeRegionCode: "CN") == false)
+        #expect(StorefrontCompliance.evaluateIsChinaMainland(storefrontCountryCode: "HKG", localeRegionCode: "CN") == false)
+
+        // Unresolved storefront (nil or empty) falls back to Locale region == CN
+        #expect(StorefrontCompliance.evaluateIsChinaMainland(storefrontCountryCode: nil, localeRegionCode: "CN") == true)
+        #expect(StorefrontCompliance.evaluateIsChinaMainland(storefrontCountryCode: "   ", localeRegionCode: "cn") == true)
+        #expect(StorefrontCompliance.evaluateIsChinaMainland(storefrontCountryCode: nil, localeRegionCode: "US") == false)
+        #expect(StorefrontCompliance.evaluateIsChinaMainland(storefrontCountryCode: nil, localeRegionCode: nil) == false)
+    }
+
+    @Test("StorefrontCompliance runtime override and StorefrontComplianceMonitor reflect CHN vs non-CHN")
+    @MainActor
+    func testRuntimeOverrideAndMonitorSync() {
+        defer {
+            StorefrontCompliance.resetTestingOverrides()
+            StorefrontComplianceMonitor.shared.syncFromComplianceState()
+        }
+
+        // CHN mode
+        StorefrontCompliance.setTestingOverride(storefrontCountryCode: .some("CHN"), localeRegionCode: .some("US"))
+        StorefrontComplianceMonitor.shared.syncFromComplianceState()
+        #expect(StorefrontCompliance.isChinaMainland == true)
+        #expect(StorefrontCompliance.isCloudBYOKAllowed == false)
+        #expect(StorefrontCompliance.shouldShowAmap == true)
+        #expect(StorefrontCompliance.shouldShowGoogleMaps == false)
+        #expect(StorefrontComplianceMonitor.shared.isChinaMainland == true)
+        #expect(StorefrontComplianceMonitor.shared.isCloudBYOKAllowed == false)
+        #expect(StorefrontComplianceMonitor.shared.shouldShowAmap == true)
+        #expect(StorefrontComplianceMonitor.shared.shouldShowGoogleMaps == false)
+
+        // Non-CHN mode (USA)
+        StorefrontCompliance.setTestingOverride(storefrontCountryCode: .some("USA"), localeRegionCode: .some("CN"))
+        StorefrontComplianceMonitor.shared.syncFromComplianceState()
+        #expect(StorefrontCompliance.isChinaMainland == false)
+        #expect(StorefrontCompliance.isCloudBYOKAllowed == true)
+        #expect(StorefrontCompliance.shouldShowAmap == false)
+        #expect(StorefrontCompliance.shouldShowGoogleMaps == true)
+        #expect(StorefrontComplianceMonitor.shared.isChinaMainland == false)
+        #expect(StorefrontComplianceMonitor.shared.isCloudBYOKAllowed == true)
+
+        // Fallback when storefront is nil and locale is CN
+        StorefrontCompliance.setTestingOverride(storefrontCountryCode: .some(nil), localeRegionCode: .some("CN"))
+        StorefrontComplianceMonitor.shared.syncFromComplianceState()
+        #expect(StorefrontCompliance.isChinaMainland == true)
+        #expect(StorefrontComplianceMonitor.shared.isChinaMainland == true)
+
+        // Fallback when storefront is nil and locale is US
+        StorefrontCompliance.setTestingOverride(storefrontCountryCode: .some(nil), localeRegionCode: .some("US"))
+        StorefrontComplianceMonitor.shared.syncFromComplianceState()
+        #expect(StorefrontCompliance.isChinaMainland == false)
+        #expect(StorefrontComplianceMonitor.shared.isChinaMainland == false)
+    }
+
+    @Test("CloudBYOKParser and VoucherParsingOrchestrator hard-block cloud requests in CHN even with key and consent")
+    func testCloudAIHardBlockedInChinaMainland() async throws {
+        defer {
+            StorefrontCompliance.resetTestingOverrides()
+        }
+
+        // Configure a valid-looking API key + explicit consent + cloudFirst strategy
+        let testKey = "sk-test-china-compliance-key"
+        let config = AIConfiguration(
+            strategy: .cloudFirst,
+            cloudProvider: .openAICompatible,
+            openAIBaseURL: "https://invalid.local.test/v1",
+            openAIModel: "gpt-4.1-mini",
+            sendOCRTextOnlyToCloud: true,
+            hasConsentedToCloudAIDataSharing: true
+        )
+
+        #expect(config.canUseCloudAI(isChinaMainland: false, apiKeyOverride: testKey) == true)
+        #expect(config.canUseCloudAI(isChinaMainland: true, apiKeyOverride: testKey) == false)
+
+        // Strategy options hide cloudFirst in CHN
+        #expect(AIParsingStrategy.availableStrategies(allowCloudAI: true) == [.onDeviceFirst, .cloudFirst, .offlineOnly])
+        #expect(AIParsingStrategy.availableStrategies(allowCloudAI: false) == [.onDeviceFirst, .offlineOnly])
+        #expect(!AIParsingStrategy.onDeviceFirst.subtitle(allowCloudAI: false).localizedCaseInsensitiveContains("cloud"))
+
+        let bundle = DocumentExtractor.extractPlainText("""
+        故宫博物院门票
+        2026-05-01 09:00
+        订单号: BJ-20260501
+        """)
+
+        // 1. CloudBYOKParser directly refuses in CHN without performing any network request
+        do {
+            _ = try await CloudBYOKParser.parse(
+                bundle: bundle,
+                config: config,
+                isChinaMainland: true,
+                apiKeyOverride: testKey
+            )
+            Issue.record("Expected CloudBYOKParser.CloudError.unavailableInRegion in CHN mode")
+        } catch let error as CloudBYOKParser.CloudError {
+            #expect(error == .unavailableInRegion)
+        }
+
+        // 2. Also verify via global storefront override (default parameter path)
+        StorefrontCompliance.setTestingOverride(storefrontCountryCode: .some("CHN"), localeRegionCode: .some("CN"))
+        do {
+            _ = try await CloudBYOKParser.parse(bundle: bundle, config: config, apiKeyOverride: testKey)
+            Issue.record("Expected CloudBYOKParser to respect StorefrontCompliance.isChinaMainland")
+        } catch let error as CloudBYOKParser.CloudError {
+            #expect(error == .unavailableInRegion)
+        }
+
+        // 3. VoucherParsingOrchestrator skips Layer 3 in CHN for cloudFirst and forceCloud
+        let forcedDraft = await VoucherParsingOrchestrator.parse(
+            bundle: bundle,
+            config: config,
+            forceCloud: true,
+            isChinaMainland: true,
+            apiKeyOverride: testKey
+        )
+        #expect(forcedDraft.parseSource == .localHeuristic)
+        #expect(forcedDraft.parseWarning == nil)
+        #expect(forcedDraft.confirmationCode == "BJ-20260501")
+
+        let cloudFirstDraft = await VoucherParsingOrchestrator.parse(
+            bundle: bundle,
+            config: config,
+            forceCloud: false,
+            isChinaMainland: true,
+            apiKeyOverride: testKey
+        )
+        #expect(cloudFirstDraft.parseSource != .cloudOpenAI)
+        #expect(cloudFirstDraft.parseSource != .cloudGemini)
+        #expect(cloudFirstDraft.parseWarning == nil)
+    }
+
+    @Test("MapsNavigator routes visibility and generates properly encoded Amap app and web URLs")
+    func testMapsNavigatorChinaAndAmapURLs() throws {
+        // Provider visibility
+        #expect(MapsNavigator.availableProviders(isChinaMainland: true) == [.appleMaps, .amap])
+        #expect(MapsNavigator.availableProviders(isChinaMainland: false) == [.appleMaps, .googleMaps])
+
+        // Amap native app URL without coordinates (keyword search with CJK & special characters)
+        let appSearchURL = try #require(
+            MapsNavigator.amapAppURL(
+                name: "上海迪士尼 & 度假区",
+                address: "上海市浦东新区川沙新镇",
+                latitude: nil,
+                longitude: nil
+            )
+        )
+        #expect(appSearchURL.scheme == "iosamap")
+        #expect(appSearchURL.host == "poi")
+        let appSearchComponents = try #require(URLComponents(url: appSearchURL, resolvingAgainstBaseURL: false))
+        let appSearchItems = Dictionary(uniqueKeysWithValues: (appSearchComponents.queryItems ?? []).map { ($0.name, $0.value ?? "") })
+        #expect(appSearchItems["sourceApplication"] == "Passline")
+        #expect(appSearchItems["name"] == "上海迪士尼 & 度假区 上海市浦东新区川沙新镇")
+        #expect(appSearchURL.absoluteString.contains("%26")) // '&' inside name must be percent-encoded
+
+        // Amap native app URL with coordinates
+        let appCoordURL = try #require(
+            MapsNavigator.amapAppURL(
+                name: "北京南站",
+                address: "北京市丰台区",
+                latitude: 39.865195,
+                longitude: 116.378517
+            )
+        )
+        #expect(appCoordURL.scheme == "iosamap")
+        #expect(appCoordURL.host == "viewMap")
+        let appCoordComponents = try #require(URLComponents(url: appCoordURL, resolvingAgainstBaseURL: false))
+        let appCoordItems = Dictionary(uniqueKeysWithValues: (appCoordComponents.queryItems ?? []).map { ($0.name, $0.value ?? "") })
+        #expect(appCoordItems["sourceApplication"] == "Passline")
+        #expect(appCoordItems["poiname"] == "北京南站")
+        #expect(appCoordItems["lat"] == "39.865195")
+        #expect(appCoordItems["lon"] == "116.378517")
+        #expect(appCoordItems["dev"] == "0")
+
+        // Amap web fallback URL without coordinates
+        let webSearchURL = try #require(
+            MapsNavigator.amapWebURL(
+                name: "西湖景区",
+                address: "杭州市西湖区",
+                latitude: nil,
+                longitude: nil
+            )
+        )
+        #expect(webSearchURL.scheme == "https")
+        #expect(webSearchURL.host == "uri.amap.com")
+        #expect(webSearchURL.path == "/search")
+        let webSearchComponents = try #require(URLComponents(url: webSearchURL, resolvingAgainstBaseURL: false))
+        let webSearchItems = Dictionary(uniqueKeysWithValues: (webSearchComponents.queryItems ?? []).map { ($0.name, $0.value ?? "") })
+        #expect(webSearchItems["keyword"] == "西湖景区 杭州市西湖区")
+
+        // Amap web fallback URL with coordinates (Amap uses lon,lat order)
+        let webMarkerURL = try #require(
+            MapsNavigator.amapWebURL(
+                name: "故宫博物院",
+                address: "北京市东城区",
+                latitude: 39.916345,
+                longitude: 116.397155
+            )
+        )
+        #expect(webMarkerURL.scheme == "https")
+        #expect(webMarkerURL.host == "uri.amap.com")
+        #expect(webMarkerURL.path == "/marker")
+        let webMarkerComponents = try #require(URLComponents(url: webMarkerURL, resolvingAgainstBaseURL: false))
+        let webMarkerItems = Dictionary(uniqueKeysWithValues: (webMarkerComponents.queryItems ?? []).map { ($0.name, $0.value ?? "") })
+        #expect(webMarkerItems["position"] == "116.397155,39.916345")
+        #expect(webMarkerItems["name"] == "故宫博物院")
+
+        // Dispatch helper switches cleanly between app and web
+        let installedURL = MapsNavigator.amapURL(name: "故宫", address: "", latitude: nil, longitude: nil, isAmapInstalled: true)
+        let fallbackURL = MapsNavigator.amapURL(name: "故宫", address: "", latitude: nil, longitude: nil, isAmapInstalled: false)
+        #expect(installedURL?.scheme == "iosamap")
+        #expect(fallbackURL?.host == "uri.amap.com")
+    }
+
+    @Test("New China compliance and Amap strings resolve cleanly in EN and zh-Hans")
+    func testNewComplianceLocalizations() {
+        let en = Locale(identifier: "en")
+        let zh = Locale(identifier: "zh-Hans")
+        let coreURL = PasslineConstants.resourceBundle.bundleURL
+        let appURL = Bundle.main.bundleURL
+
+        #expect(String(localized: LocalizedStringResource("Amap", locale: en, bundle: .atURL(appURL))) == "Amap")
+        #expect(String(localized: LocalizedStringResource("Amap", locale: zh, bundle: .atURL(appURL))) == "高德地图")
+        #expect(String(localized: LocalizedStringResource("CFBundleDisplayName", table: "InfoPlist", locale: en, bundle: .atURL(appURL))) == "Passline")
+        #expect(String(localized: LocalizedStringResource("CFBundleDisplayName", table: "InfoPlist", locale: zh, bundle: .atURL(appURL))) == "途票夹")
+        #expect(String(localized: LocalizedStringResource("Cloud AI is not available in this region.", locale: en, bundle: .atURL(coreURL))) == "Cloud AI is not available in this region.")
+        #expect(String(localized: LocalizedStringResource("Cloud AI is not available in this region.", locale: zh, bundle: .atURL(coreURL))) == "当前地区不支持第三方云端 AI 解析。")
     }
 }

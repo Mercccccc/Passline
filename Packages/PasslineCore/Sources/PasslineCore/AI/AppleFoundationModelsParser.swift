@@ -46,7 +46,9 @@ public enum AppleFoundationModelsParser {
     /// Evaluates the current availability of `SystemLanguageModel.default`.
     /// Because `SystemLanguageModel` conforms to `Observation.Observable`, calling this method
     /// inside a SwiftUI `View.body` automatically subscribes the view to live availability changes.
-    public static func availabilityStatus() -> OnDeviceAIStatus {
+    public static func availabilityStatus(
+        allowCloudAI: Bool = StorefrontCompliance.isCloudBYOKAllowed
+    ) -> OnDeviceAIStatus {
         #if canImport(FoundationModels)
         if #available(iOS 26.0, macOS 26.0, *) {
             let model = SystemLanguageModel.default
@@ -102,21 +104,27 @@ public enum AppleFoundationModelsParser {
                         technicalReason: "not_enabled"
                     )
                 case .deviceNotEligible:
+                    let guidance = allowCloudAI
+                        ? String(localized: "Apple Intelligence is not available on this device or in this region. Passline still extracts barcodes and OCR text 100% offline, and you can optionally configure Cloud AI below.", bundle: .module)
+                        : String(localized: "Apple Intelligence is not available on this device or in this region. Passline still extracts barcodes, .pkpass passes, and OCR text 100% offline.", bundle: .module)
                     return OnDeviceAIStatus(
                         stateKind: .deviceUnsupported,
                         isAvailable: false,
                         supportsMultimodalImages: false,
                         summary: String(localized: "Not Supported on This Device or Region", bundle: .module),
-                        detailGuidance: String(localized: "Apple Intelligence is not available on this device or in this region. Passline still extracts barcodes and OCR text 100% offline, and you can optionally configure Cloud AI below.", bundle: .module),
+                        detailGuidance: guidance,
                         technicalReason: "device_not_eligible"
                     )
                 @unknown default:
+                    let guidance = allowCloudAI
+                        ? String(localized: "The system on-device model is currently unavailable. Passline has automatically fallen back to local offline parsing, and you can optionally configure Cloud AI.", bundle: .module)
+                        : String(localized: "The system on-device model is currently unavailable. Passline has automatically fallen back to local offline parsing.", bundle: .module)
                     return OnDeviceAIStatus(
                         stateKind: .deviceUnsupported,
                         isAvailable: false,
                         supportsMultimodalImages: false,
                         summary: String(localized: "On-Device Model Temporarily Unavailable", bundle: .module),
-                        detailGuidance: String(localized: "The system on-device model is currently unavailable. Passline has automatically fallen back to local offline parsing, and you can optionally configure Cloud AI.", bundle: .module),
+                        detailGuidance: guidance,
                         technicalReason: "unavailable"
                     )
                 }
@@ -136,8 +144,10 @@ public enum AppleFoundationModelsParser {
 
     /// Re-checks availability and prewarms the on-device language model session if ready.
     @discardableResult
-    public static func prewarmIfAvailable() -> OnDeviceAIStatus {
-        let status = availabilityStatus()
+    public static func prewarmIfAvailable(
+        allowCloudAI: Bool = StorefrontCompliance.isCloudBYOKAllowed
+    ) -> OnDeviceAIStatus {
+        let status = availabilityStatus(allowCloudAI: allowCloudAI)
         #if canImport(FoundationModels)
         if #available(iOS 26.0, macOS 26.0, *), status.isAvailable {
             let session = LanguageModelSession(model: .default)
@@ -246,7 +256,7 @@ struct FMVoucherExtraction {
     @Guide(description: "Venue, station, or hotel name.")
     var locationName: String
 
-    @Guide(description: "Full street address suitable for Google Maps or Apple Maps navigation.")
+    @Guide(description: "Full street address suitable for Maps navigation.")
     var address: String
 
     @Guide(description: "Short practical redemption or check-in note (max 120 chars).")

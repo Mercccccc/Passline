@@ -10,6 +10,8 @@ struct SettingsView: View {
     let trips: [Trip]
     var onImportedTravelPack: (String) -> Void
 
+    private let compliance = StorefrontComplianceMonitor.shared
+
     @State private var config = AIConfiguration.load()
     @State private var openAIKey = KeychainStore.load(account: AIConfiguration.openAIKeyAccount)
     @State private var geminiKey = KeychainStore.load(account: AIConfiguration.geminiKeyAccount)
@@ -22,12 +24,32 @@ struct SettingsView: View {
     @State private var showingCloudConsentAlert = false
     @State private var importErrorMessage: String?
 
+    private var allowCloudAI: Bool {
+        compliance.isCloudBYOKAllowed
+    }
+
+    private var effectiveStrategy: AIParsingStrategy {
+        if !allowCloudAI && config.strategy == .cloudFirst {
+            return .onDeviceFirst
+        }
+        return config.strategy
+    }
+
+    private var strategyPickerBinding: Binding<AIParsingStrategy> {
+        Binding(
+            get: { effectiveStrategy },
+            set: { newValue in
+                config.strategy = (!allowCloudAI && newValue == .cloudFirst) ? .onDeviceFirst : newValue
+            }
+        )
+    }
+
     /// Reactive status evaluated directly in `body`.
     /// Because `SystemLanguageModel.default` conforms to `Observation.Observable`,
     /// SwiftUI automatically re-renders this view whenever system availability changes.
     private var liveOnDeviceStatus: OnDeviceAIStatus {
         _ = refreshNonce
-        return AppleFoundationModelsParser.availabilityStatus()
+        return AppleFoundationModelsParser.availabilityStatus(allowCloudAI: allowCloudAI)
     }
 
     private var isICloudSignedIn: Bool {
@@ -56,7 +78,7 @@ struct SettingsView: View {
             Form {
                 onDeviceAISection(status: status)
 
-                if config.strategy != .offlineOnly {
+                if allowCloudAI && config.strategy != .offlineOnly {
                     cloudBYOKSection
                 }
 
@@ -67,6 +89,9 @@ struct SettingsView: View {
             .onChange(of: scenePhase) { _, newPhase in
                 if newPhase == .active {
                     refreshNonce += 1
+                    Task {
+                        await compliance.refreshNow()
+                    }
                 }
             }
             .onChange(of: config.strategy) { _, _ in config.save() }
@@ -218,19 +243,23 @@ struct SettingsView: View {
                 }
             }
 
-            Picker("Parsing Strategy", selection: $config.strategy) {
-                ForEach(AIParsingStrategy.allCases) { strategy in
+            Picker("Parsing Strategy", selection: strategyPickerBinding) {
+                ForEach(AIParsingStrategy.availableStrategies(allowCloudAI: allowCloudAI)) { strategy in
                     Text(strategy.displayName).tag(strategy)
                 }
             }
 
-            Text(config.strategy.subtitle)
+            Text(effectiveStrategy.subtitle(allowCloudAI: allowCloudAI))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         } header: {
             Text("Smart Voucher Parsing")
         } footer: {
-            Text("Status updates automatically with Apple Intelligence availability. You can optionally enable Cloud AI below if on-device AI is unavailable.")
+            if allowCloudAI {
+                Text("Status updates automatically with Apple Intelligence availability. You can optionally enable Cloud AI below if on-device AI is unavailable.")
+            } else {
+                Text("Status updates automatically with Apple Intelligence availability. Barcode detection, .pkpass import, and OCR text extraction always run 100% offline.")
+            }
         }
     }
 
@@ -442,7 +471,7 @@ struct SettingsView: View {
     // MARK: - Actions
 
     private func refreshOnDeviceAvailability() {
-        let latest = AppleFoundationModelsParser.prewarmIfAvailable()
+        let latest = AppleFoundationModelsParser.prewarmIfAvailable(allowCloudAI: allowCloudAI)
         withAnimation(.snappy(duration: 0.25)) {
             refreshNonce += 1
             lastCheckedAt = Date()

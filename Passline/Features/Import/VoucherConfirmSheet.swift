@@ -22,6 +22,7 @@ struct VoucherConfirmSheet: View {
     @State private var showExtraDetails: Bool
 
     private let aiConfig = AIConfiguration.load()
+    private let compliance = StorefrontComplianceMonitor.shared
 
     enum TripAssignmentMode: Hashable {
         case existingTrip
@@ -92,7 +93,9 @@ struct VoucherConfirmSheet: View {
                             .font(.caption.weight(.medium))
                             .foregroundStyle(.secondary)
                         Spacer()
-                        if extractedBundle != nil && aiConfig.canUseCloudAI {
+                        if extractedBundle != nil
+                            && compliance.isCloudBYOKAllowed
+                            && aiConfig.canUseCloudAI(isChinaMainland: compliance.isChinaMainland) {
                             Button {
                                 reparseWithCloud()
                             } label: {
@@ -405,10 +408,15 @@ struct VoucherConfirmSheet: View {
     // MARK: - Actions
 
     private func reparseWithCloud() {
-        guard let bundle = extractedBundle else { return }
+        guard compliance.isCloudBYOKAllowed, let bundle = extractedBundle else { return }
         isReParsingCloud = true
         Task {
-            let updated = await VoucherParsingOrchestrator.parse(bundle: bundle, config: aiConfig, forceCloud: true)
+            let updated = await VoucherParsingOrchestrator.parse(
+                bundle: bundle,
+                config: aiConfig,
+                forceCloud: true,
+                isChinaMainland: compliance.isChinaMainland
+            )
             await MainActor.run {
                 draft = updated
                 isReParsingCloud = false

@@ -11,6 +11,8 @@ struct VoucherDetailView: View {
     let allTrips: [Trip]
     var onPresentFullscreenCode: () -> Void
 
+    private let compliance = StorefrontComplianceMonitor.shared
+
     @State private var showingOriginalViewer = false
     @State private var showingEditSheet = false
     @State private var exportItem: ExportItem?
@@ -312,37 +314,60 @@ struct VoucherDetailView: View {
             }
 
             HStack(spacing: 10) {
-                Button {
-                    MapsNavigator.openAppleMaps(
-                        name: voucher.locationName,
-                        address: voucher.address,
-                        latitude: voucher.latitude,
-                        longitude: voucher.longitude
-                    )
-                } label: {
-                    Label("Apple Maps", systemImage: "map.fill")
-                        .font(.caption.weight(.semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 9)
-                }
-                .buttonStyle(.bordered)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                ForEach(MapsNavigator.availableProviders(isChinaMainland: compliance.isChinaMainland), id: \.self) { provider in
+                    switch provider {
+                    case .appleMaps:
+                        Button {
+                            MapsNavigator.openAppleMaps(
+                                name: voucher.locationName,
+                                address: voucher.address,
+                                latitude: voucher.latitude,
+                                longitude: voucher.longitude
+                            )
+                        } label: {
+                            Label("Apple Maps", systemImage: "map.fill")
+                                .font(.caption.weight(.semibold))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 9)
+                        }
+                        .buttonStyle(.bordered)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 
-                Button {
-                    MapsNavigator.openGoogleMaps(
-                        name: voucher.locationName,
-                        address: voucher.address,
-                        latitude: voucher.latitude,
-                        longitude: voucher.longitude
-                    )
-                } label: {
-                    Label("Google Maps", systemImage: "globe.asia.australia.fill")
-                        .font(.caption.weight(.semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 9)
+                    case .amap:
+                        Button {
+                            MapsNavigator.openAmap(
+                                name: voucher.locationName,
+                                address: voucher.address,
+                                latitude: voucher.latitude,
+                                longitude: voucher.longitude
+                            )
+                        } label: {
+                            Label("Amap", systemImage: "location.north.circle.fill")
+                                .font(.caption.weight(.semibold))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 9)
+                        }
+                        .buttonStyle(.bordered)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+                    case .googleMaps:
+                        Button {
+                            MapsNavigator.openGoogleMaps(
+                                name: voucher.locationName,
+                                address: voucher.address,
+                                latitude: voucher.latitude,
+                                longitude: voucher.longitude
+                            )
+                        } label: {
+                            Label("Google Maps", systemImage: "globe.asia.australia.fill")
+                                .font(.caption.weight(.semibold))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 9)
+                        }
+                        .buttonStyle(.bordered)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }
                 }
-                .buttonStyle(.bordered)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
         }
         .padding(16)

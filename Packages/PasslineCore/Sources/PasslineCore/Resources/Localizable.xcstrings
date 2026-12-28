@@ -120,6 +120,23 @@
         }
       }
     },
+    "Apple Intelligence is not available on this device or in this region. Passline still extracts barcodes, .pkpass passes, and OCR text 100% offline.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence is not available on this device or in this region. Passline still extracts barcodes, .pkpass passes, and OCR text 100% offline."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前设备或地区暂不支持 Apple 智能。Passline 依然 100% 支持离线二维码识别、.pkpass 解析与 OCR 文本提取。"
+          }
+        }
+      }
+    },
     "Apple Intelligence prepares its on-device model in the background while connected to Wi-Fi and charging. Check Settings → Apple Intelligence & Siri for progress.": {
       "extractionState": "manual",
       "localizations": {
@@ -541,6 +558,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "云端解析失败，已用本地规则兜底：%@"
+          }
+        }
+      }
+    },
+    "Cloud AI is not available in this region.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud AI is not available in this region."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前地区不支持第三方云端 AI 解析。"
           }
         }
       }
@@ -1905,6 +1939,23 @@
         }
       }
     },
+    "The system on-device model is currently unavailable. Passline has automatically fallen back to local offline parsing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The system on-device model is currently unavailable. Passline has automatically fallen back to local offline parsing."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统端侧模型当前不可用，Passline 已自动回退至本地离线解析。"
+          }
+        }
+      }
+    },
     "Ticket": {
       "extractionState": "extracted_with_value",
       "localizations": {
@@ -2139,6 +2190,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "已使用"
+          }
+        }
+      }
+    },
+    "Uses Apple's free on-device model first, falling back to local offline extraction.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uses Apple's free on-device model first, falling back to local offline extraction."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "优先使用免费 Apple 端侧智能模型，无端侧模型时自动回退本地离线提取。"
           }
         }
       }

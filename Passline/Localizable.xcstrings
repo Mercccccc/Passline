@@ -511,6 +511,23 @@
         }
       }
     },
+    "Amap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amap"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高德地图"
+          }
+        }
+      }
+    },
     "Anytime · Passes": {
       "extractionState": "extracted_with_value",
       "localizations": {
@@ -5131,6 +5148,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "开始时间"
+          }
+        }
+      }
+    },
+    "Status updates automatically with Apple Intelligence availability. Barcode detection, .pkpass import, and OCR text extraction always run 100% offline.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status updates automatically with Apple Intelligence availability. Barcode detection, .pkpass import, and OCR text extraction always run 100% offline."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状态随系统 Apple 智能可用性自动更新。条码识别、.pkpass 导入与 OCR 文本提取始终 100% 本地离线运行。"
           }
         }
       }

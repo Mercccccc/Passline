@@ -23,17 +23,24 @@ On first launch (Timeline or Trips tab), tap the "Load Sample Trip" button (or "
 - Printed wall-clock destination timeline (exact time, all-day, multi-day hotel stay pinning, and flexible passes)
 - 1-tap fullscreen high-contrast barcode presentation with automatic brightness boost and multi-QR swipe (try the express train or onsen voucher)
 - No-barcode confirmation code + door PIN presentation (try the hotel voucher)
-- One-tap copy and Apple Maps / Google Maps navigation
+- One-tap copy and Apple Maps / Google Maps navigation (replaced with Apple Maps / Amap 高德地图 in China Mainland)
 
-2. Offline-First & Optional Cloud AI (BYOK):
-Passline works 100% offline and on-device out of the box using Vision barcode detection, Vision OCR, PDFKit, native .pkpass parsing, and Apple on-device Foundation Models.
-In Settings, advanced users may optionally configure their own OpenAI-compatible or Google Gemini API key (stored solely in iOS Keychain). No data is sent to any external AI provider unless the user explicitly enters their own API key and accepts the third-party data sharing consent disclosure. An "OCR text only" privacy toggle is also provided. Passline contains no external signup or purchase links.
+2. Offline-First & Optional Cloud AI (BYOK — Outside China Mainland Only):
+Passline works 100% offline and on-device out of the box using Vision barcode detection, Vision OCR, local heuristics, PDFKit, native .pkpass parsing, and Apple on-device FoundationModels (when supported by device/OS).
+Outside China Mainland (!CHN), advanced users may optionally configure their own OpenAI-compatible or Google Gemini API key (stored solely in iOS Keychain). No data is sent to any external AI provider unless the user explicitly enters their own API key and accepts the third-party data sharing consent disclosure. An "OCR text only" privacy toggle is also provided. Passline contains no external signup or purchase links.
 
-3. Background Mode (`remote-notification`):
+3. China Mainland (CHN) Regional Compliance Note:
+- MIIT / zh-Hans App Name: The official China Mainland (`zh-Hans`) and MIIT-filed Chinese App Name is "途票夹" (English storefront remains "Passline - Travel Pass Wallet").
+- Third-Party Cloud AI Disabled in CHN: When running on the China Mainland App Store storefront (Storefront.current?.countryCode == "CHN", with Locale fallback when storefront is unavailable), optional third-party BYOK cloud AI is completely disabled at both the UI layer (Settings BYOK controls and cloud re-parse actions are hidden) and the network layer (CloudBYOKParser refuses outbound requests). Only 100% offline Vision OCR/barcodes, local heuristics, PDFKit, .pkpass parsing, and Apple's on-device FoundationModels run in China Mainland.
+- No AIGC Service in China Mainland: Passline operates no backend and provides no generative AI / AIGC service in China Mainland (App Store Connect App Compliance → AIGC = No).
+- China Mainland Maps Handoff: In China Mainland (CHN), Google Maps handoff is replaced with Apple Maps and Amap (高德地图) so all venue navigation links work reliably without unreachable services.
+- iCloud Sync (GCBD): iCloud sync uses Apple's CloudKit Private Database (`iCloud.cn.mercwhl.Passline`), which Apple automatically routes via GCBD (云上贵州) for China Mainland Apple Accounts, with zero developer access and no public UGC/messaging.
+
+4. Background Mode (`remote-notification`):
 `UIBackgroundModes: remote-notification` is declared strictly for SwiftData + CloudKit Private Database silent sync (`iCloud.cn.mercwhl.Passline`). The app does not send marketing or user-facing push notifications.
 
-4. Testing Extensions, Widgets & Live Activities:
-- Share Extension ("Save to Passline" / "存入 Passline"): Share any photo, PDF, .pkpass file, URL, or text snippet from Photos, Files, Safari, or Notes to Passline.
+5. Testing Extensions, Widgets & Live Activities:
+- Share Extension ("Save to Passline" / "存入途票夹"): Share any photo, PDF, .pkpass file, URL, or text snippet from Photos, Files, Safari, or Notes to Passline.
 - Camera Scanner: Tap "+" → Camera Barcode Scanner to scan any QR/barcode on screen or paper.
 - Home/Lock Screen Widgets: Add the Passline "Next Travel Voucher" widget; tapping it deep-links directly into fullscreen code mode (`passline://voucher/<id>?present=code`).
 - Live Activities (Dynamic Island / Lock Screen): Open any voucher (e.g., from the Sample Trip) and tap "Pin to Dynamic Island / Lock Screen". Live Activities are local-only (`pushType: nil`).
@@ -114,3 +121,16 @@ Choose **Option A (Conservative / Recommended for strict Guideline 5.1.2 review)
 | Contests / Gambling | No |
 | Unrestricted Web Access | No *(no embedded browser; saved booking URLs open externally in Safari)* |
 | **Resulting Rating** | **4+** |
+
+---
+
+## 6. China Mainland (`CHN`) App Compliance Checklist (ASC Web Portal — `v1.0.1`)
+
+> These fields are configured in the App Store Connect Web Portal (not exposed via public ASC REST API) before enabling territory `CHN`:
+
+- **MIIT App ICP Filing Number (工信部 App 备案号)**: Enter approved individual App ICP number (e.g., `京ICP备XXXXXXXX号-XA`).
+- **App Name Exact Match**: `zh-Hans` App Name in ASC is **`途票夹`**, matching the MIIT-filed individual App ICP Chinese App Name character-for-character (`en-US` remains `Passline - Travel Pass Wallet`).
+- **AIGC / Generative AI Compliance**: **No** *(No generative AI service is operated or provided in China Mainland; optional third-party BYOK cloud AI is disabled at both UI and network layers on `CHN`, leaving only offline Vision OCR, local heuristics, and Apple's on-device `FoundationModels`.)*
+- **Internet Information Services / Public Opinion Security Assessment**: **No** *(No accounts, no backend, no public UGC/messaging; iCloud sync uses Apple's Private CloudKit database routed automatically via GCBD in China Mainland.)*
+- **China Mainland Maps Handoff**: `CHN` storefront replaces Google Maps with Apple Maps + Amap (高德地图).
+- **Privacy Policy & Support URLs**: Hosted on the developer's ICP-filed China Mainland custom HTTPS domain so reviewers and users in China Mainland load pages reliably without `github.io` timeouts.

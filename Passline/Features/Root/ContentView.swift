@@ -161,6 +161,9 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
                 syncSystemSurfaces()
+                Task {
+                    await StorefrontComplianceMonitor.shared.refreshNow()
+                }
             }
         }
         .onChange(of: allVouchers.count) { _, _ in

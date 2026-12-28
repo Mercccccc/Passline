@@ -34,6 +34,9 @@ struct PasslineApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView(storageRecoveryNotice: storageRecoveryNotice)
+                .task {
+                    StorefrontComplianceMonitor.shared.startObserving()
+                }
         }
         .modelContainer(modelContainer)
     }

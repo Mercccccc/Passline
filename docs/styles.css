@@ -434,6 +434,21 @@ code {
   gap: 12px;
 }
 
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.footer-icp a {
+  color: var(--text-muted);
+}
+
+.footer-icp a:hover {
+  color: var(--text-secondary);
+}
+
 .footer-links {
   display: flex;
   gap: 18px;
